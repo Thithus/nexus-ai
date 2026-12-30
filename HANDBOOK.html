@@ -1,0 +1,775 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NEXUS AI 3.0 · Handbook</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.62 "Segoe UI",Arial,sans-serif;background:#f0f5f8;color:#172c40}header{background:#0d1928;color:white;padding:42px max(5%,calc((100% - 980px)/2));border-bottom:5px solid #3cd9b6}header b{font-size:12px;letter-spacing:3px;color:#79ebd3}header div{font-size:clamp(32px,6vw,56px);font-weight:700;letter-spacing:-2px}header p{margin:0;color:#bfd0de}nav,main{max-width:1020px;margin:auto;padding:18px}nav{display:flex;gap:10px;flex-wrap:wrap}nav a{background:#d7eee9;border-radius:7px;padding:7px 13px;text-decoration:none;font-weight:600;font-size:14px}a{color:#006052}main{padding-top:0}.level1{background:white;border:1px solid #d3e0e9;border-radius:14px;margin-bottom:20px;padding:clamp(18px,4vw,46px);overflow-wrap:anywhere}h1,h2{line-height:1.2}h1{font-size:32px;letter-spacing:-1px;margin:0 0 20px}h2{color:#12675f;font-size:21px;margin-top:32px}img{max-width:100%;max-height:520px;border-radius:12px;background:#0d1928}figure{margin:12px 0;text-align:center}li{padding:4px}table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:9px;text-align:left;border-bottom:1px solid #dfe8ee;vertical-align:top}th{color:white;background:#16374a}tr:nth-child(even){background:#eff6f6}code{font-size:.9em;background:#eef4f7} @media print{body{background:white;font-size:10pt}header{padding:10px;color:black;background:white}nav{display:none}.level1{break-before:page;border:0;padding:0}.level1:first-child{break-before:auto}h2,h1{break-after:avoid}tr,figure{break-inside:avoid}}
+</style><header><b>NEXUS AI &nbsp; / &nbsp; 3.0 STABLE EDITION</b><div>Project handbook</div><p>Windows workspace &nbsp; · &nbsp; Architecture &nbsp; · &nbsp; Interview preparation</p></header><nav><a href="#getting-started">First launch</a><a href="#architecture-and-code-walkthrough">Architecture</a><a href="#portfolio-case-study">Portfolio</a><a href="#v30-release-verification">Testing</a><a href="#backups-and-recovery-for-nexus-30">Recovery</a><a href="#troubleshooting-on-windows-11">Fixes</a><a href="#security-and-scope">Security</a></nav><main><section id="getting-started" class="level1">
+<h1>Getting started</h1>
+<p>NEXUS AI 3.0 is a personal Windows workspace. The dashboard runs on
+your laptop and opens in your browser. Start with the offline tools.
+Chat models, cloud accounts, voice services and the phone connection are
+optional.</p>
+<section id="upgrade-from-v26" class="level2">
+<h2>Upgrade from V2.6</h2>
+<ol type="1">
+<li>Revoke iPhone access in the old dashboard if active. Press Ctrl+C in
+the old PHONE.cmd terminal. Run BACKUP.cmd in V2.6. Keep both files that
+it creates.</li>
+<li>Stop the old server with Ctrl+C or STOP.cmd. Extract the full ZIP
+beside V2.6 on a private local NTFS drive. Open the folder containing
+NEXUS.cmd. Keep data outside public or synced folders.</li>
+<li>Double-click <strong>NEXUS.cmd</strong> and press
+<strong>1</strong>. Setup creates a virtual environment and downloads
+Python packages. If prompted, paste the V2.6 folder path containing
+data/nexus.db. The installer copies and verifies the database. The
+source stays in place.</li>
+<li>Press Enter to skip optional Groq configuration transfer. Only
+choose YES if you meet the displayed conditions and the key is private.
+No payment or model is needed for the offline demo. Other environment
+settings use defaults. Saved desktop permissions and automations migrate
+with the database.</li>
+<li>Leave the terminal open. Visit <a
+href="http://127.0.0.1:8765">http://127.0.0.1:8765</a> on the laptop.
+Press Ctrl+F5 once. Confirm your name, a saved task and a chat. Click
+<strong>? → Run local check</strong>. Review profile permissions and
+scheduled jobs. Re-pair Pocket separately.</li>
+</ol>
+<p>If installation stops, read the last message. If the database was
+already copied, run NEXUS.cmd again to start that copy. To roll back,
+stop V3.0 and start V2.6. Changes in the two folders never merge. Old
+backups remain in their original folder.</p>
+</section>
+<section id="fresh-start-and-daily-use" class="level2">
+<h2>Fresh start and daily use</h2>
+<p>Install 64-bit Python 3.11 or 3.12 with pip and venv, accessible via
+py or python. Extract the ZIP fully. Choose <strong>2</strong> in
+NEXUS.cmd only if you want a blank workspace. Edit the Explorer profile
+under Profile &amp; settings. Keep the terminal open even if you close
+the browser. On later launches NEXUS.cmd opens the existing database
+directly. Stop with Ctrl+C in the desktop terminal after closing the
+phone connection. Check that Windows is showing file extensions if
+several files appear to have the same name.</p>
+</section>
+<section id="five-minute-offline-walkthrough" class="level2">
+<h2>Five-minute offline walkthrough</h2>
+<ol type="1">
+<li><strong>Home.</strong> Click Add task and save “Practice DNS
+troubleshooting”. Refresh. Confirm the open count increased. Click the
+sliders to hide unused panels. Click the sidebar button to collapse
+it.</li>
+<li><strong>Notes &amp; documents.</strong> Import example-lab.txt from
+the release folder. In Assistant select Offline tools and type /find DNS
+in the message field. Expect a line from the example. Type /checkall for
+four checks. Commands go in Assistant, never in PowerShell.</li>
+<li><strong>Agent.</strong> Select Morning check and Preview steps.
+Inspect the proposed reads, then approve or cancel. Try “Study DNS” for
+a plan you can edit before saving.</li>
+<li><strong>Proactive.</strong> Load Morning check and select Preview
+only. This checks the proposed report without creating an automation.
+Enable only the schedules you want.</li>
+<li><strong>Profile &amp; settings.</strong> Select Back up now and then
+Check database &amp; latest backup. Keep the matching .db and .sha256
+files private. If a check is busy, wait and retry.</li>
+</ol>
+</section>
+<section id="finding-your-way" class="level2">
+<h2>Finding your way</h2>
+<p>Use <strong>Ctrl+K</strong> to find a page or search your local
+records. The shortcut above the search field opens the current page.
+Past chat excerpts are historical. The <strong>?</strong> button at the
+top explains the current page. The browser's back and forward buttons
+switch sections. Green Local Online means the desktop server answered.
+It says nothing about a remote model or the internet.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Page</th>
+<th>Try this</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Home</td>
+<td>Choose Chat to prepare a draft or Agent to review a goal.</td>
+</tr>
+<tr class="even">
+<td>My day</td>
+<td>Create a routine, check it off, then review pinned notes.</td>
+</tr>
+<tr class="odd">
+<td>Tasks &amp; reminders</td>
+<td>Filter Open, Completed or Overdue. Uncheck a task to reopen it.</td>
+</tr>
+<tr class="even">
+<td>Assistant</td>
+<td>Choose a provider, type a message, or open Voice agent &amp;
+dictation.</td>
+</tr>
+<tr class="odd">
+<td>Agent</td>
+<td>Separate goals with “then”. Review the resulting steps.</td>
+</tr>
+<tr class="even">
+<td>Notes &amp; documents</td>
+<td>Import text or supported documents. Save memory cards with matching
+keywords.</td>
+</tr>
+<tr class="odd">
+<td>Integrations</td>
+<td>Preview sample-message.eml or sample-calendar.ics. Nothing sends
+automatically.</td>
+</tr>
+<tr class="even">
+<td>Proactive</td>
+<td>Review alerts and automated reports. Keep the server running.</td>
+</tr>
+<tr class="odd">
+<td>Windows control</td>
+<td>Preview Daily check. Only approved shortcuts can launch after
+confirmation.</td>
+</tr>
+<tr class="even">
+<td>System &amp; network</td>
+<td>Generate a local report and compare measurements over time.</td>
+</tr>
+<tr class="odd">
+<td>SOC workspace</td>
+<td>Use Practice cases or SOC-practice.csv with fictional evidence.</td>
+</tr>
+<tr class="even">
+<td>IT support &amp; SOC</td>
+<td>Record an issue, observations, actions and resolution in a
+ticket.</td>
+</tr>
+<tr class="odd">
+<td>Azure lab</td>
+<td>Try practice mode without credentials. Live inventory requires
+separate sign-in.</td>
+</tr>
+<tr class="even">
+<td>Ubuntu homelab</td>
+<td>Optional and hidden by default. Import your own trusted snapshot
+only.</td>
+</tr>
+<tr class="odd">
+<td>iPhone access</td>
+<td>Pair Pocket over a private Tailscale connection.</td>
+</tr>
+<tr class="even">
+<td>Profile &amp; settings</td>
+<td>Set preferences, inspect permissions and verify backups.</td>
+</tr>
+<tr class="odd">
+<td>Activity log</td>
+<td>Check the recorded outcome after a sensitive action.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="ai-memory-and-voice" class="level2">
+<h2>AI, memory and voice</h2>
+<p>Offline tools match supported phrases. A general question needs a
+configured provider. For optional Ollama, install it locally and pull
+the model named in .env.example. Launch one small model at a time and
+watch available memory. Stop model use if Windows starts paging heavily.
+You can use the rest of NEXUS without Ollama.</p>
+<p>Create a Goal card named “SOC practice” with “I have 30 minutes each
+evening” and keywords “SOC, triage”. Start a new chat, type “How can I
+practice SOC triage?” and choose Review memory. Inspect the suggested
+text before selecting excerpts. An offline preview works without a
+model. Cloud providers receive data only through configured features.
+Check all sharing choices before sending, including Groq session
+consent. Keep cloud off for zero API spending.</p>
+<p>Open Voice agent &amp; dictation. Test speaker, choose a language and
+check recognition support. Start voice agent and say “My tasks”.
+Optional device-mode follow-ups allow “Next task” and “Repeat” for up to
+five turns within two minutes. Browser service can send audio off-device
+and requires separate permission. Other requests become drafts. Stop
+cancels listening. A spoken approval cannot authorize Windows
+actions.</p>
+</section>
+<section id="automations-and-integrations" class="level2">
+<h2>Automations and integrations</h2>
+<p>The advanced scheduler checks every 30 seconds with a ten-minute
+execution window. It can create a follow-up and record the outcome. A
+linked Windows workflow stays subject to approval. Existing Automatic
+tasks use separate recurring rules. Check both panels before enabling
+similar schedules. Reminders are dashboard alerts and require the
+dashboard open.</p>
+<p>In Integrations, select a plain-text email, paste text or load a
+document. Find follow-ups uses English keywords. Verify the original
+before creating tasks. An email handoff opens your configured mail
+application for review. Calendar exchange imports selected single events
+as dated tasks. Review all dates. Exported tasks become 30-minute
+events. Calendar changes do not sync back automatically.</p>
+</section>
+<section id="phone-and-privacy" class="level2">
+<h2>Phone and privacy</h2>
+<p>Keep desktop port 8765 local. Sign in to your private Tailscale
+network on both devices. Choose iPhone access, Create pairing code and
+run PHONE.cmd. Open the displayed private HTTPS address with port 8443
+in Safari. Enter the current code within three minutes. For Home Screen
+use, add the shortcut before pairing. Keep the laptop awake. Revoke
+access and stop PHONE.cmd when done. Pocket cannot approve desktop
+actions.</p>
+</section>
+<section id="maintenance-and-recovery" class="level2">
+<h2>Maintenance and recovery</h2>
+<p>Start with the local check under <strong>?</strong>. If the dashboard
+will not load, run CHECK.cmd after setup. The check exercises a
+temporary database and inspects the installed database if present. It
+prints no chat or task content. Read the last terminal message. A
+missing model is compatible with normal offline use.</p>
+<p>Automatic backups default to once a day while the server runs. Seven
+automatic copies and manual backups are retained locally. Copy a
+verified pair to a separate protected drive. Keep your current
+installation intact. Restore into a fresh folder with NEXUS.cmd option
+3. Select your own backup, type RESTORE, and start the recovered copy.
+Recheck permissions and paused schedules. Read docs/RECOVERY.md
+first.</p>
+</section>
+<section id="handoff-checklist" class="level2">
+<h2>Handoff checklist</h2>
+<ul>
+<li>Confirm migrated records and check the sidebar version.</li>
+<li>Verify a manual backup and practice a separate restore.</li>
+<li>Confirm a cancelled workflow makes no change.</li>
+<li>Test voice, paired Safari and your chosen model separately if
+enabled.</li>
+<li>Keep the V2.6 folder until you are satisfied. Share only the
+untouched release source, never your working folder.</li>
+</ul>
+</section>
+</section>
+<section id="architecture-and-code-walkthrough" class="level1">
+<h1>Architecture and code walkthrough</h1>
+<section id="where-the-data-goes" class="level2">
+<h2>Where the data goes</h2>
+<p><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDIuNDIuNCAoMCkKIC0tPgo8IS0tIFRpdGxlOiBzeXN0ZW0gUGFnZXM6IDEgLS0+Cjxzdmcgd2lkdGg9IjYxN3B0IiBoZWlnaHQ9IjM3N3B0Igogdmlld0JveD0iMC4wMCAwLjAwIDYxNy4wOCAzNzcuMDgiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiPgo8ZyBpZD0iZ3JhcGgwIiBjbGFzcz0iZ3JhcGgiIHRyYW5zZm9ybT0ic2NhbGUoMSAxKSByb3RhdGUoMCkgdHJhbnNsYXRlKDIzLjA0IDM1NC4wNCkiPgo8dGl0bGU+c3lzdGVtPC90aXRsZT4KPHBvbHlnb24gZmlsbD0iIzBkMTkyOCIgc3Ryb2tlPSJ0cmFuc3BhcmVudCIgcG9pbnRzPSItMjMuMDQsMjMuMDQgLTIzLjA0LC0zNTQuMDQgNTk0LjA0LC0zNTQuMDQgNTk0LjA0LDIzLjA0IC0yMy4wNCwyMy4wNCIvPgo8IS0tIGRlc2sgLS0+CjxnIGlkPSJub2RlMSIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+ZGVzazwvdGl0bGU+CjxwYXRoIGZpbGw9IiMxYTMwNDciIHN0cm9rZT0iIzQ1NjQ4MSIgZD0iTTQ2Ny41LC0zMzFDNDY3LjUsLTMzMSAzNjEuNSwtMzMxIDM2MS41LC0zMzEgMzU1LjUsLTMzMSAzNDkuNSwtMzI1IDM0OS41LC0zMTkgMzQ5LjUsLTMxOSAzNDkuNSwtMjk3IDM0OS41LC0yOTcgMzQ5LjUsLTI5MSAzNTUuNSwtMjg1IDM2MS41LC0yODUgMzYxLjUsLTI4NSA0NjcuNSwtMjg1IDQ2Ny41LC0yODUgNDczLjUsLTI4NSA0NzkuNSwtMjkxIDQ3OS41LC0yOTcgNDc5LjUsLTI5NyA0NzkuNSwtMzE5IDQ3OS41LC0zMTkgNDc5LjUsLTMyNSA0NzMuNSwtMzMxIDQ2Ny41LC0zMzEiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNDE0LjUiIHk9Ii0zMTEuNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzLjAwIiBmaWxsPSIjZWZmNmZmIj5EZXNrdG9wIGJyb3dzZXI8L3RleHQ+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQxNC41IiB5PSItMjk3LjYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMy4wMCIgZmlsbD0iI2VmZjZmZiI+MTI3LjAuMC4xOjg3NjU8L3RleHQ+CjwvZz4KPCEtLSBhcGkgLS0+CjxnIGlkPSJub2RlMyIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+YXBpPC90aXRsZT4KPHBhdGggZmlsbD0iIzE0NDk0MCIgc3Ryb2tlPSIjNTljZGIyIiBkPSJNNDk1LC0yMzZDNDk1LC0yMzYgMzM0LC0yMzYgMzM0LC0yMzYgMzI4LC0yMzYgMzIyLC0yMzAgMzIyLC0yMjQgMzIyLC0yMjQgMzIyLC0yMDIgMzIyLC0yMDIgMzIyLC0xOTYgMzI4LC0xOTAgMzM0LC0xOTAgMzM0LC0xOTAgNDk1LC0xOTAgNDk1LC0xOTAgNTAxLC0xOTAgNTA3LC0xOTYgNTA3LC0yMDIgNTA3LC0yMDIgNTA3LC0yMjQgNTA3LC0yMjQgNTA3LC0yMzAgNTAxLC0yMzYgNDk1LC0yMzYiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iNDE0LjUiIHk9Ii0yMTYuNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzLjAwIiBmaWxsPSIjZWZmNmZmIj5EZXNrdG9wIEZhc3RBUEk8L3RleHQ+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQxNC41IiB5PSItMjAyLjYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMy4wMCIgZmlsbD0iI2VmZjZmZiI+U2Vzc2lvbiBhbmQgb3JpZ2luIGNoZWNrczwvdGV4dD4KPC9nPgo8IS0tIGRlc2smIzQ1OyZndDthcGkgLS0+CjxnIGlkPSJlZGdlMSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+ZGVzayYjNDU7Jmd0O2FwaTwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdiYWNjZCIgZD0iTTQxNC41LC0yODQuOTZDNDE0LjUsLTI3Mi40MyA0MTQuNSwtMjU2LjU4IDQxNC41LC0yNDMuMDQiLz4KPHBvbHlnb24gZmlsbD0iIzdiYWNjZCIgc3Ryb2tlPSIjN2JhY2NkIiBwb2ludHM9IjQxNi43OCwtMjQyLjcgNDE0LjUsLTIzNi4yIDQxMi4yMywtMjQyLjcgNDE2Ljc4LC0yNDIuNyIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSI0NDIiIHk9Ii0yNTgiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMC4wMCIgZmlsbD0iI2M0ZDZlOSI+IFNhbWUgb3JpZ2luPC90ZXh0Pgo8L2c+CjwhLS0gcGhvbmUgLS0+CjxnIGlkPSJub2RlMiIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+cGhvbmU8L3RpdGxlPgo8cGF0aCBmaWxsPSIjMWEzMDQ3IiBzdHJva2U9IiM0NTY0ODEiIGQ9Ik0xOTYuNSwtMzMxQzE5Ni41LC0zMzEgNDYuNSwtMzMxIDQ2LjUsLTMzMSA0MC41LC0zMzEgMzQuNSwtMzI1IDM0LjUsLTMxOSAzNC41LC0zMTkgMzQuNSwtMjk3IDM0LjUsLTI5NyAzNC41LC0yOTEgNDAuNSwtMjg1IDQ2LjUsLTI4NSA0Ni41LC0yODUgMTk2LjUsLTI4NSAxOTYuNSwtMjg1IDIwMi41LC0yODUgMjA4LjUsLTI5MSAyMDguNSwtMjk3IDIwOC41LC0yOTcgMjA4LjUsLTMxOSAyMDguNSwtMzE5IDIwOC41LC0zMjUgMjAyLjUsLTMzMSAxOTYuNSwtMzMxIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjEyMS41IiB5PSItMzExLjYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMy4wMCIgZmlsbD0iI2VmZjZmZiI+aVBob25lIMK3IFNhZmFyaTwvdGV4dD4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTIxLjUiIHk9Ii0yOTcuNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzLjAwIiBmaWxsPSIjZWZmNmZmIj5Qcml2YXRlIFRhaWxzY2FsZSBIVFRQUzwvdGV4dD4KPC9nPgo8IS0tIHBvY2tldCAtLT4KPGcgaWQ9Im5vZGU0IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5wb2NrZXQ8L3RpdGxlPgo8cGF0aCBmaWxsPSIjMTQ0OTQwIiBzdHJva2U9IiM1OWNkYjIiIGQ9Ik0yMDMuNSwtMjM2QzIwMy41LC0yMzYgMzkuNSwtMjM2IDM5LjUsLTIzNiAzMy41LC0yMzYgMjcuNSwtMjMwIDI3LjUsLTIyNCAyNy41LC0yMjQgMjcuNSwtMjAyIDI3LjUsLTIwMiAyNy41LC0xOTYgMzMuNSwtMTkwIDM5LjUsLTE5MCAzOS41LC0xOTAgMjAzLjUsLTE5MCAyMDMuNSwtMTkwIDIwOS41LC0xOTAgMjE1LjUsLTE5NiAyMTUuNSwtMjAyIDIxNS41LC0yMDIgMjE1LjUsLTIyNCAyMTUuNSwtMjI0IDIxNS41LC0yMzAgMjA5LjUsLTIzNiAyMDMuNSwtMjM2Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjEyMS41IiB5PSItMjE2LjYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMy4wMCIgZmlsbD0iI2VmZjZmZiI+UG9ja2V0IMK3IDEyNy4wLjAuMTo4NzY2PC90ZXh0Pgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxMjEuNSIgeT0iLTIwMi42IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTMuMDAiIGZpbGw9IiNlZmY2ZmYiPklkZW50aXR5IGFuZCBwYWlyaW5nIGNoZWNrczwvdGV4dD4KPC9nPgo8IS0tIHBob25lJiM0NTsmZ3Q7cG9ja2V0IC0tPgo8ZyBpZD0iZWRnZTIiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPnBob25lJiM0NTsmZ3Q7cG9ja2V0PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2JhY2NkIiBkPSJNMTIxLjUsLTI4NC45NkMxMjEuNSwtMjcyLjQzIDEyMS41LC0yNTYuNTggMTIxLjUsLTI0My4wNCIvPgo8cG9seWdvbiBmaWxsPSIjN2JhY2NkIiBzdHJva2U9IiM3YmFjY2QiIHBvaW50cz0iMTIzLjc4LC0yNDIuNyAxMjEuNSwtMjM2LjIgMTE5LjIzLC0yNDIuNyAxMjMuNzgsLTI0Mi43Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjE0OS41IiB5PSItMjU4IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAuMDAiIGZpbGw9IiNjNGQ2ZTkiPiBTZXJ2ZSA6ODQ0MzwvdGV4dD4KPC9nPgo8IS0tIGRiIC0tPgo8ZyBpZD0ibm9kZTUiIGNsYXNzPSJub2RlIj4KPHRpdGxlPmRiPC90aXRsZT4KPHBhdGggZmlsbD0iIzFhMzA0NyIgc3Ryb2tlPSIjNDU2NDgxIiBkPSJNMzQ0LjUsLTE0MUMzNDQuNSwtMTQxIDE4OC41LC0xNDEgMTg4LjUsLTE0MSAxODIuNSwtMTQxIDE3Ni41LC0xMzUgMTc2LjUsLTEyOSAxNzYuNSwtMTI5IDE3Ni41LC0xMDcgMTc2LjUsLTEwNyAxNzYuNSwtMTAxIDE4Mi41LC05NSAxODguNSwtOTUgMTg4LjUsLTk1IDM0NC41LC05NSAzNDQuNSwtOTUgMzUwLjUsLTk1IDM1Ni41LC0xMDEgMzU2LjUsLTEwNyAzNTYuNSwtMTA3IDM1Ni41LC0xMjkgMzU2LjUsLTEyOSAzNTYuNSwtMTM1IDM1MC41LC0xNDEgMzQ0LjUsLTE0MSIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIyNjYuNSIgeT0iLTEyMS42IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTMuMDAiIGZpbGw9IiNlZmY2ZmYiPlNRTGl0ZSDCtyBsb2NhbCBkYXRhPC90ZXh0Pgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIyNjYuNSIgeT0iLTEwNy42IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTMuMDAiIGZpbGw9IiNlZmY2ZmYiPlRhc2tzLCBjaGF0cywgbm90ZXMsIGF1ZGl0PC90ZXh0Pgo8L2c+CjwhLS0gYXBpJiM0NTsmZ3Q7ZGIgLS0+CjxnIGlkPSJlZGdlMyIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+YXBpJiM0NTsmZ3Q7ZGI8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3YmFjY2QiIGQ9Ik00MTIuNDMsLTE4OS44NEM0MTAuMzgsLTE3OS41NiA0MDYuMzcsLTE2Ny44OSAzOTguNSwtMTYwIDM5Mi4zMywtMTUzLjgxIDM3OC45OSwtMTQ3LjgzIDM2My4wNSwtMTQyLjQzIi8+Cjxwb2x5Z29uIGZpbGw9IiM3YmFjY2QiIHN0cm9rZT0iIzdiYWNjZCIgcG9pbnRzPSIzNjMuNDYsLTE0MC4xNyAzNTYuNTgsLTE0MC4zMSAzNjIuMDUsLTE0NC41IDM2My40NiwtMTQwLjE3Ii8+CjwvZz4KPCEtLSB0b29scyAtLT4KPGcgaWQ9Im5vZGU2IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT50b29sczwvdGl0bGU+CjxwYXRoIGZpbGw9IiMxYTMwNDciIHN0cm9rZT0iIzQ1NjQ4MSIgZD0iTTU1OSwtMTQxQzU1OSwtMTQxIDM5MiwtMTQxIDM5MiwtMTQxIDM4NiwtMTQxIDM4MCwtMTM1IDM4MCwtMTI5IDM4MCwtMTI5IDM4MCwtMTA3IDM4MCwtMTA3IDM4MCwtMTAxIDM4NiwtOTUgMzkyLC05NSAzOTIsLTk1IDU1OSwtOTUgNTU5LC05NSA1NjUsLTk1IDU3MSwtMTAxIDU3MSwtMTA3IDU3MSwtMTA3IDU3MSwtMTI5IDU3MSwtMTI5IDU3MSwtMTM1IDU2NSwtMTQxIDU1OSwtMTQxIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQ3NS41IiB5PSItMTIxLjYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMy4wMCIgZmlsbD0iI2VmZjZmZiI+TG9jYWwgdG9vbHM8L3RleHQ+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQ3NS41IiB5PSItMTA3LjYiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMy4wMCIgZmlsbD0iI2VmZjZmZiI+QXBwcm92ZWQgV2luZG93cyBhY3Rpb25zPC90ZXh0Pgo8L2c+CjwhLS0gYXBpJiM0NTsmZ3Q7dG9vbHMgLS0+CjxnIGlkPSJlZGdlNCIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+YXBpJiM0NTsmZ3Q7dG9vbHM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3YmFjY2QiIGQ9Ik00MjguOTYsLTE4OS45NkM0MzcuNCwtMTc3LjA4IDQ0OC4xNCwtMTYwLjcxIDQ1Ny4xOCwtMTQ2LjkzIi8+Cjxwb2x5Z29uIGZpbGw9IiM3YmFjY2QiIHN0cm9rZT0iIzdiYWNjZCIgcG9pbnRzPSI0NTkuMjcsLTE0Ny44OSA0NjAuOTQsLTE0MS4yIDQ1NS40NywtMTQ1LjM5IDQ1OS4yNywtMTQ3Ljg5Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjQ5MCIgeT0iLTE2MyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwLjAwIiBmaWxsPSIjYzRkNmU5Ij4gUGVybWlzc2lvbiBjaGVja3M8L3RleHQ+CjwvZz4KPCEtLSBtb2RlbHMgLS0+CjxnIGlkPSJub2RlNyIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+bW9kZWxzPC90aXRsZT4KPHBhdGggZmlsbD0iIzFhMzA0NyIgc3Ryb2tlPSIjNDU2NDgxIiBkPSJNMTQxLC0xNDFDMTQxLC0xNDEgMTIsLTE0MSAxMiwtMTQxIDYsLTE0MSAwLC0xMzUgMCwtMTI5IDAsLTEyOSAwLC0xMDcgMCwtMTA3IDAsLTEwMSA2LC05NSAxMiwtOTUgMTIsLTk1IDE0MSwtOTUgMTQxLC05NSAxNDcsLTk1IDE1MywtMTAxIDE1MywtMTA3IDE1MywtMTA3IDE1MywtMTI5IDE1MywtMTI5IDE1MywtMTM1IDE0NywtMTQxIDE0MSwtMTQxIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9Ijc2LjUiIHk9Ii0xMjEuNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzLjAwIiBmaWxsPSIjZWZmNmZmIj5PcHRpb25hbCBwcm92aWRlcnM8L3RleHQ+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9Ijc2LjUiIHk9Ii0xMDcuNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzLjAwIiBmaWxsPSIjZWZmNmZmIj5PbGxhbWEgb3IgZXh0ZXJuYWwgQUk8L3RleHQ+CjwvZz4KPCEtLSBhcGkmIzQ1OyZndDttb2RlbHMgLS0+CjxnIGlkPSJlZGdlNSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+YXBpJiM0NTsmZ3Q7bW9kZWxzPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2JhY2NkIiBzdHJva2UtZGFzaGFycmF5PSI1LDIiIGQ9Ik0zNjAuMzgsLTE4OS45MkMzNDYuMDUsLTE4My45MyAzMzAuNjQsLTE3Ny4zMyAzMTYuNSwtMTcxIDMwNi4xNiwtMTY2LjM3IDMwNC4zNCwtMTYzLjMxIDI5My41LC0xNjAgMjM4LjUsLTE0My4xOCAyMjEuOTIsLTE1Mi4xNCAxNjUuNSwtMTQxIDE2My42LC0xNDAuNjIgMTYxLjY3LC0xNDAuMjMgMTU5Ljc0LC0xMzkuODMiLz4KPHBvbHlnb24gZmlsbD0iIzdiYWNjZCIgc3Ryb2tlPSIjN2JhY2NkIiBwb2ludHM9IjE1OS45MywtMTM3LjU1IDE1My4xLC0xMzguNDMgMTU4Ljk5LC0xNDIgMTU5LjkzLC0xMzcuNTUiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMzU1IiB5PSItMTYzIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAuMDAiIGZpbGw9IiNjNGQ2ZTkiPiBTZWxlY3RlZCBjb250ZXh0PC90ZXh0Pgo8L2c+CjwhLS0gcG9ja2V0JiM0NTsmZ3Q7ZGIgLS0+CjxnIGlkPSJlZGdlNiIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+cG9ja2V0JiM0NTsmZ3Q7ZGI8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3YmFjY2QiIGQ9Ik0xMzYuNDIsLTE4OS44NEMxNDQuMTQsLTE3OS42OCAxNTQuMywtMTY4LjEyIDE2NS41LC0xNjAgMTczLjg4LC0xNTMuOTMgMTgzLjI4LC0xNDguNTggMTkyLjg5LC0xNDMuOTMiLz4KPHBvbHlnb24gZmlsbD0iIzdiYWNjZCIgc3Ryb2tlPSIjN2JhY2NkIiBwb2ludHM9IjE5My45NywtMTQ1LjkzIDE5OC44OSwtMTQxLjEyIDE5Mi4wNCwtMTQxLjgxIDE5My45NywtMTQ1LjkzIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjIyOSIgeT0iLTE2MyIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwLjAwIiBmaWxsPSIjYzRkNmU5Ij4gTGltaXRlZCB0YXNrIGFuZCBub3RlIHJvdXRlczwvdGV4dD4KPC9nPgo8IS0tIHBvY2tldCYjNDU7Jmd0O21vZGVscyAtLT4KPGcgaWQ9ImVkZ2U3IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5wb2NrZXQmIzQ1OyZndDttb2RlbHM8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3YmFjY2QiIHN0cm9rZS1kYXNoYXJyYXk9IjUsMiIgZD0iTTg5Ljk0LC0xODkuNjlDODQuNDgsLTE4NC4yNSA3OS41NywtMTc3Ljk2IDc2LjUsLTE3MSA3My4zNywtMTYzLjkyIDcyLjM0LC0xNTUuNzUgNzIuMzUsLTE0OC4wMSIvPgo8cG9seWdvbiBmaWxsPSIjN2JhY2NkIiBzdHJva2U9IiM3YmFjY2QiIHBvaW50cz0iNzQuNjQsLTE0Ny42NSA3Mi42MiwtMTQxLjA3IDcwLjA5LC0xNDcuNDggNzQuNjQsLTE0Ny42NSIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxMDciIHk9Ii0xNjMiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMC4wMCIgZmlsbD0iI2M0ZDZlOSI+IE9wdGlvbmFsIGNoYXQ8L3RleHQ+CjwvZz4KPCEtLSBiYWNrdXAgLS0+CjxnIGlkPSJub2RlOCIgY2xhc3M9Im5vZGUiPgo8dGl0bGU+YmFja3VwPC90aXRsZT4KPHBhdGggZmlsbD0iIzFhMzA0NyIgc3Ryb2tlPSIjNDU2NDgxIiBkPSJNMjM5LC00NkMyMzksLTQ2IDExMiwtNDYgMTEyLC00NiAxMDYsLTQ2IDEwMCwtNDAgMTAwLC0zNCAxMDAsLTM0IDEwMCwtMTIgMTAwLC0xMiAxMDAsLTYgMTA2LDAgMTEyLDAgMTEyLDAgMjM5LDAgMjM5LDAgMjQ1LDAgMjUxLC02IDI1MSwtMTIgMjUxLC0xMiAyNTEsLTM0IDI1MSwtMzQgMjUxLC00MCAyNDUsLTQ2IDIzOSwtNDYiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTc1LjUiIHk9Ii0yNi42IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTMuMDAiIGZpbGw9IiNlZmY2ZmYiPlZlcmlmaWVkIHNuYXBzaG90czwvdGV4dD4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTc1LjUiIHk9Ii0xMi42IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTMuMDAiIGZpbGw9IiNlZmY2ZmYiPlByaXZhdGUgbG9jYWwgc3RvcmFnZTwvdGV4dD4KPC9nPgo8IS0tIGRiJiM0NTsmZ3Q7YmFja3VwIC0tPgo8ZyBpZD0iZWRnZTgiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPmRiJiM0NTsmZ3Q7YmFja3VwPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2JhY2NkIiBkPSJNMjQ0LjkzLC05NC45NkMyMzIuMTEsLTgxLjg1IDIxNS43NCwtNjUuMTIgMjAyLjExLC01MS4xOSIvPgo8cG9seWdvbiBmaWxsPSIjN2JhY2NkIiBzdHJva2U9IiM3YmFjY2QiIHBvaW50cz0iMjAzLjQsLTQ5LjI2IDE5Ny4yMywtNDYuMiAyMDAuMTUsLTUyLjQ0IDIwMy40LC00OS4yNiIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIyNTEiIHk9Ii02OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwLjAwIiBmaWxsPSIjYzRkNmU5Ij4gT25saW5lIGNvcHk8L3RleHQ+CjwvZz4KPCEtLSBqb2JzIC0tPgo8ZyBpZD0ibm9kZTkiIGNsYXNzPSJub2RlIj4KPHRpdGxlPmpvYnM8L3RpdGxlPgo8cGF0aCBmaWxsPSIjMWEzMDQ3IiBzdHJva2U9IiM0NTY0ODEiIGQ9Ik00MjYuNSwtNDZDNDI2LjUsLTQ2IDI4Ni41LC00NiAyODYuNSwtNDYgMjgwLjUsLTQ2IDI3NC41LC00MCAyNzQuNSwtMzQgMjc0LjUsLTM0IDI3NC41LC0xMiAyNzQuNSwtMTIgMjc0LjUsLTYgMjgwLjUsMCAyODYuNSwwIDI4Ni41LDAgNDI2LjUsMCA0MjYuNSwwIDQzMi41LDAgNDM4LjUsLTYgNDM4LjUsLTEyIDQzOC41LC0xMiA0MzguNSwtMzQgNDM4LjUsLTM0IDQzOC41LC00MCA0MzIuNSwtNDYgNDI2LjUsLTQ2Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjM1Ni41IiB5PSItMjYuNiIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEzLjAwIiBmaWxsPSIjZWZmNmZmIj5CYWNrZ3JvdW5kIHdvcmtlcjwvdGV4dD4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMzU2LjUiIHk9Ii0xMi42IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTMuMDAiIGZpbGw9IiNlZmY2ZmYiPlJlcG9ydHMgYW5kIHRhc2sgcnVsZXM8L3RleHQ+CjwvZz4KPCEtLSBqb2JzJiM0NTsmZ3Q7ZGIgLS0+CjxnIGlkPSJlZGdlOSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+am9icyYjNDU7Jmd0O2RiPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2JhY2NkIiBkPSJNMzM1LjAxLC00Ni4yQzMyMi4zLC01OS4zNCAzMDYuMSwtNzYuMDggMjkyLjY1LC04OS45OCIvPgo8cG9seWdvbiBmaWxsPSIjN2JhY2NkIiBzdHJva2U9IiM3YmFjY2QiIHBvaW50cz0iMjkwLjcxLC04OC43MSAyODcuODMsLTk0Ljk2IDI5My45OCwtOTEuODcgMjkwLjcxLC04OC43MSIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzNTAiIHk9Ii02OCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwLjAwIiBmaWxsPSIjYzRkNmU5Ij4gU2NoZWR1bGVkIHdvcms8L3RleHQ+CjwvZz4KPC9nPgo8L3N2Zz4K" alt="System diagram" /></p>
+<p>The Windows launcher starts a single Uvicorn process. The local
+browser renders HTML, CSS and JavaScript served by FastAPI. The desktop
+API checks the host, browser origin and a random session token. Local
+SQLite stores the working state. A restart issues a new token, so
+refresh old tabs before retrying a request.</p>
+<p>Pocket is a separate optional FastAPI listener. Tailscale Serve
+forwards private HTTPS to the secondary loopback port. Identity headers,
+the expected HTTPS origin and a time-limited pairing token protect the
+mobile routes. The phone can capture tasks and notes, see limited
+summaries and use optional chat. It has no desktop tool execution
+endpoint.</p>
+</section>
+<section id="trace-one-request" class="level2">
+<h2>Trace one request</h2>
+<ol type="1">
+<li>Type /find DNS on the Assistant page. The submit handler in
+web/assets/app.js sends a validated message for the selected chat.</li>
+<li>nexus/app.py checks the desktop session. The chat handler tries the
+workspace and local tool routers before considering a model.</li>
+<li>nexus/knowledge.py finds matching lines. The result includes source
+labels. SQLite stores the exchange and logs a tool outcome.</li>
+<li>The client renders the result as text. A model is unnecessary. In
+contrast, a general question requires the selected provider. Optional
+memory review resolves only selected excerpts again before
+submission.</li>
+</ol>
+</section>
+<section id="action-safety" class="level2">
+<h2>Action safety</h2>
+<p><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiIHN0YW5kYWxvbmU9Im5vIj8+CjwhRE9DVFlQRSBzdmcgUFVCTElDICItLy9XM0MvL0RURCBTVkcgMS4xLy9FTiIKICJodHRwOi8vd3d3LnczLm9yZy9HcmFwaGljcy9TVkcvMS4xL0RURC9zdmcxMS5kdGQiPgo8IS0tIEdlbmVyYXRlZCBieSBncmFwaHZpeiB2ZXJzaW9uIDIuNDIuNCAoMCkKIC0tPgo8IS0tIFRpdGxlOiBhcHByb3ZhbCBQYWdlczogMSAtLT4KPHN2ZyB3aWR0aD0iNDM2cHQiIGhlaWdodD0iNDAwcHQiCiB2aWV3Qm94PSIwLjAwIDAuMDAgNDM2LjQwIDQwMC40MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+CjxnIGlkPSJncmFwaDAiIGNsYXNzPSJncmFwaCIgdHJhbnNmb3JtPSJzY2FsZSgxIDEpIHJvdGF0ZSgwKSB0cmFuc2xhdGUoMjUuMiAzNzUuMikiPgo8dGl0bGU+YXBwcm92YWw8L3RpdGxlPgo8cG9seWdvbiBmaWxsPSIjMGQxOTI4IiBzdHJva2U9InRyYW5zcGFyZW50IiBwb2ludHM9Ii0yNS4yLDI1LjIgLTI1LjIsLTM3NS4yIDQxMS4yLC0zNzUuMiA0MTEuMiwyNS4yIC0yNS4yLDI1LjIiLz4KPCEtLSBnb2FsIC0tPgo8ZyBpZD0ibm9kZTEiIGNsYXNzPSJub2RlIj4KPHRpdGxlPmdvYWw8L3RpdGxlPgo8cGF0aCBmaWxsPSIjMWEzMDQ3IiBzdHJva2U9IiM0NTY0ODEiIGQ9Ik0zNjguNSwtMzUwQzM2OC41LC0zNTAgMTk3LjUsLTM1MCAxOTcuNSwtMzUwIDE5MS41LC0zNTAgMTg1LjUsLTM0NCAxODUuNSwtMzM4IDE4NS41LC0zMzggMTg1LjUsLTMyNiAxODUuNSwtMzI2IDE4NS41LC0zMjAgMTkxLjUsLTMxNCAxOTcuNSwtMzE0IDE5Ny41LC0zMTQgMzY4LjUsLTMxNCAzNjguNSwtMzE0IDM3NC41LC0zMTQgMzgwLjUsLTMyMCAzODAuNSwtMzI2IDM4MC41LC0zMjYgMzgwLjUsLTMzOCAzODAuNSwtMzM4IDM4MC41LC0zNDQgMzc0LjUsLTM1MCAzNjguNSwtMzUwIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjI4MyIgeT0iLTMyOC45IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiIGZpbGw9IiNlZmY2ZmYiPldpbmRvd3MgY29udHJvbCDCtyBjaG9vc2Ugc3RlcHM8L3RleHQ+CjwvZz4KPCEtLSBjaGVjayAtLT4KPGcgaWQ9Im5vZGUyIiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5jaGVjazwvdGl0bGU+CjxwYXRoIGZpbGw9IiMxYTMwNDciIHN0cm9rZT0iIzQ1NjQ4MSIgZD0iTTM0OCwtMjgzQzM0OCwtMjgzIDIxOCwtMjgzIDIxOCwtMjgzIDIxMiwtMjgzIDIwNiwtMjc3IDIwNiwtMjcxIDIwNiwtMjcxIDIwNiwtMjUxIDIwNiwtMjUxIDIwNiwtMjQ1IDIxMiwtMjM5IDIxOCwtMjM5IDIxOCwtMjM5IDM0OCwtMjM5IDM0OCwtMjM5IDM1NCwtMjM5IDM2MCwtMjQ1IDM2MCwtMjUxIDM2MCwtMjUxIDM2MCwtMjcxIDM2MCwtMjcxIDM2MCwtMjc3IDM1NCwtMjgzIDM0OCwtMjgzIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjI4MyIgeT0iLTI2NC40IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiIGZpbGw9IiNlZmY2ZmYiPlZhbGlkYXRlIGFsbG93ZWQgc3RlcHM8L3RleHQ+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjI4MyIgeT0iLTI1MS40IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiIGZpbGw9IiNlZmY2ZmYiPmFuZCBjdXJyZW50IHBlcm1pc3Npb25zPC90ZXh0Pgo8L2c+CjwhLS0gZ29hbCYjNDU7Jmd0O2NoZWNrIC0tPgo8ZyBpZD0iZWRnZTEiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPmdvYWwmIzQ1OyZndDtjaGVjazwvdGl0bGU+CjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzdiYWNjZCIgZD0iTTI4MywtMzEzLjk0QzI4MywtMzA2LjY1IDI4MywtMjk3Ljk0IDI4MywtMjg5Ljc2Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3YmFjY2QiIHN0cm9rZT0iIzdiYWNjZCIgcG9pbnRzPSIyODUuMjgsLTI4OS41NSAyODMsLTI4My4wNSAyODAuNzMsLTI4OS41NSAyODUuMjgsLTI4OS41NSIvPgo8L2c+CjwhLS0gYXNrIC0tPgo8ZyBpZD0ibm9kZTMiIGNsYXNzPSJub2RlIj4KPHRpdGxlPmFzazwvdGl0bGU+CjxwYXRoIGZpbGw9IiMxNDQ5NDAiIHN0cm9rZT0iIzU5Y2RiMiIgZD0iTTMxMCwtMTk4QzMxMCwtMTk4IDExNiwtMTk4IDExNiwtMTk4IDExMCwtMTk4IDEwNCwtMTkyIDEwNCwtMTg2IDEwNCwtMTg2IDEwNCwtMTc0IDEwNCwtMTc0IDEwNCwtMTY4IDExMCwtMTYyIDExNiwtMTYyIDExNiwtMTYyIDMxMCwtMTYyIDMxMCwtMTYyIDMxNiwtMTYyIDMyMiwtMTY4IDMyMiwtMTc0IDMyMiwtMTc0IDMyMiwtMTg2IDMyMiwtMTg2IDMyMiwtMTkyIDMxNiwtMTk4IDMxMCwtMTk4Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjIxMyIgeT0iLTE3Ni45IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiIGZpbGw9IiNlZmY2ZmYiPlNob3cgcHJldmlldyBhbmQgcmVxdWVzdCBhcHByb3ZhbDwvdGV4dD4KPC9nPgo8IS0tIGNoZWNrJiM0NTsmZ3Q7YXNrIC0tPgo8ZyBpZD0iZWRnZTIiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPmNoZWNrJiM0NTsmZ3Q7YXNrPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2JhY2NkIiBkPSJNMjY0LjI0LC0yMzguODNDMjU0LjQ4LC0yMjcuODEgMjQyLjU1LC0yMTQuMzUgMjMyLjY2LC0yMDMuMTgiLz4KPHBvbHlnb24gZmlsbD0iIzdiYWNjZCIgc3Ryb2tlPSIjN2JhY2NkIiBwb2ludHM9IjIzNC4yOCwtMjAxLjU5IDIyOC4yNywtMTk4LjIzIDIzMC44OCwtMjA0LjYxIDIzNC4yOCwtMjAxLjU5Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjI2OC41IiB5PSItMjE2IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAuMDAiIGZpbGw9IiNjNGQ2ZTkiPiBBbGxvd2VkPC90ZXh0Pgo8L2c+CjwhLS0gc3RvcCAtLT4KPGcgaWQ9Im5vZGU1IiBjbGFzcz0ibm9kZSI+Cjx0aXRsZT5zdG9wPC90aXRsZT4KPHBhdGggZmlsbD0iIzUzMmYzOSIgc3Ryb2tlPSIjZDM5Mjk3IiBkPSJNMzc0LC00MEMzNzQsLTQwIDIzMiwtNDAgMjMyLC00MCAyMjYsLTQwIDIyMCwtMzQgMjIwLC0yOCAyMjAsLTI4IDIyMCwtMTYgMjIwLC0xNiAyMjAsLTEwIDIyNiwtNCAyMzIsLTQgMjMyLC00IDM3NCwtNCAzNzQsLTQgMzgwLC00IDM4NiwtMTAgMzg2LC0xNiAzODYsLTE2IDM4NiwtMjggMzg2LC0yOCAzODYsLTM0IDM4MCwtNDAgMzc0LC00MCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIzMDMiIHk9Ii0xOC45IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTIuMDAiIGZpbGw9IiNlZmY2ZmYiPlN0b3Agd2l0aG91dCBzdGFydGluZyBzdGVwczwvdGV4dD4KPC9nPgo8IS0tIGNoZWNrJiM0NTsmZ3Q7c3RvcCAtLT4KPGcgaWQ9ImVkZ2UzIiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5jaGVjayYjNDU7Jmd0O3N0b3A8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3YmFjY2QiIGQ9Ik0zMDUuNDgsLTIzOC45OUMzMTUuNjgsLTIyNy45IDMyNi42NCwtMjEzLjQyIDMzMiwtMTk4IDM1MC4yMiwtMTQ1LjU2IDMyOC40LC04MC4xOSAzMTMuODksLTQ2LjExIi8+Cjxwb2x5Z29uIGZpbGw9IiM3YmFjY2QiIHN0cm9rZT0iIzdiYWNjZCIgcG9pbnRzPSIzMTUuOTYsLTQ1LjE3IDMxMS4yOCwtNDAuMTIgMzExLjc5LC00Ni45OSAzMTUuOTYsLTQ1LjE3Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjM1NSIgeT0iLTEzOSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEwLjAwIiBmaWxsPSIjYzRkNmU5Ij4gRGVuaWVkPC90ZXh0Pgo8L2c+CjwhLS0gdmVyaWZ5IC0tPgo8ZyBpZD0ibm9kZTQiIGNsYXNzPSJub2RlIj4KPHRpdGxlPnZlcmlmeTwvdGl0bGU+CjxwYXRoIGZpbGw9IiMxYTMwNDciIHN0cm9rZT0iIzQ1NjQ4MSIgZD0iTTIzNS41LC0xMjFDMjM1LjUsLTEyMSA1OC41LC0xMjEgNTguNSwtMTIxIDUyLjUsLTEyMSA0Ni41LC0xMTUgNDYuNSwtMTA5IDQ2LjUsLTEwOSA0Ni41LC05NyA0Ni41LC05NyA0Ni41LC05MSA1Mi41LC04NSA1OC41LC04NSA1OC41LC04NSAyMzUuNSwtODUgMjM1LjUsLTg1IDI0MS41LC04NSAyNDcuNSwtOTEgMjQ3LjUsLTk3IDI0Ny41LC05NyAyNDcuNSwtMTA5IDI0Ny41LC0xMDkgMjQ3LjUsLTExNSAyNDEuNSwtMTIxIDIzNS41LC0xMjEiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTQ3IiB5PSItOTkuOSIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyLjAwIiBmaWxsPSIjZWZmNmZmIj5DaGVjayBhcHByb3ZhbCBhbmQgcGVybWlzc2lvbnM8L3RleHQ+CjwvZz4KPCEtLSBhc2smIzQ1OyZndDt2ZXJpZnkgLS0+CjxnIGlkPSJlZGdlNSIgY2xhc3M9ImVkZ2UiPgo8dGl0bGU+YXNrJiM0NTsmZ3Q7dmVyaWZ5PC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2JhY2NkIiBkPSJNMTk4LjAyLC0xNjEuOThDMTg4LjcyLC0xNTEuNDEgMTc2LjY3LC0xMzcuNzEgMTY2LjYxLC0xMjYuMjgiLz4KPHBvbHlnb24gZmlsbD0iIzdiYWNjZCIgc3Ryb2tlPSIjN2JhY2NkIiBwb2ludHM9IjE2OC4xNSwtMTI0LjU5IDE2Mi4xNSwtMTIxLjIxIDE2NC43MywtMTI3LjU5IDE2OC4xNSwtMTI0LjU5Ii8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjIwMi41IiB5PSItMTM5IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAuMDAiIGZpbGw9IiNjNGQ2ZTkiPiBBcHByb3ZlPC90ZXh0Pgo8L2c+CjwhLS0gYXNrJiM0NTsmZ3Q7c3RvcCAtLT4KPGcgaWQ9ImVkZ2U0IiBjbGFzcz0iZWRnZSI+Cjx0aXRsZT5hc2smIzQ1OyZndDtzdG9wPC90aXRsZT4KPHBhdGggZmlsbD0ibm9uZSIgc3Ryb2tlPSIjN2JhY2NkIiBkPSJNMjI3Ljg5LC0xNjEuOTlDMjM3LjIzLC0xNTAuODEgMjQ5LjE0LC0xMzUuNiAyNTgsLTEyMSAyNzIuNzIsLTk2LjczIDI4NS43OCwtNjYuODQgMjkzLjk5LC00Ni41Ii8+Cjxwb2x5Z29uIGZpbGw9IiM3YmFjY2QiIHN0cm9rZT0iIzdiYWNjZCIgcG9pbnRzPSIyOTYuMTksLTQ3LjEzIDI5Ni40OSwtNDAuMjUgMjkxLjk3LC00NS40NCAyOTYuMTksLTQ3LjEzIi8+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjI5MyIgeT0iLTEwMC41IiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAuMDAiIGZpbGw9IiNjNGQ2ZTkiPiBDYW5jZWw8L3RleHQ+CjwvZz4KPCEtLSB2ZXJpZnkmIzQ1OyZndDtzdG9wIC0tPgo8ZyBpZD0iZWRnZTYiIGNsYXNzPSJlZGdlIj4KPHRpdGxlPnZlcmlmeSYjNDU7Jmd0O3N0b3A8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3YmFjY2QiIGQ9Ik0xNjEuNzcsLTg1QzE3MC4xNywtNzYuMiAxODEuMzMsLTY1LjkgMTkzLC01OSAyMDQuMDUsLTUyLjQ3IDIxNi40MywtNDYuOTUgMjI4Ljc5LC00Mi4zNiIvPgo8cG9seWdvbiBmaWxsPSIjN2JhY2NkIiBzdHJva2U9IiM3YmFjY2QiIHBvaW50cz0iMjI5LjksLTQ0LjM4IDIzNS4yNSwtNDAuMDQgMjI4LjM2LC00MC4xIDIyOS45LC00NC4zOCIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIyMzIuNSIgeT0iLTYyIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAuMDAiIGZpbGw9IiNjNGQ2ZTkiPiBFeHBpcmVkIG9yIGludmFsaWQ8L3RleHQ+CjwvZz4KPCEtLSBleGVjdXRlIC0tPgo8ZyBpZD0ibm9kZTYiIGNsYXNzPSJub2RlIj4KPHRpdGxlPmV4ZWN1dGU8L3RpdGxlPgo8cGF0aCBmaWxsPSIjMTQ0OTQwIiBzdHJva2U9IiM1OWNkYjIiIGQ9Ik0xODgsLTQ0QzE4OCwtNDQgMTIsLTQ0IDEyLC00NCA2LC00NCAwLC0zOCAwLC0zMiAwLC0zMiAwLC0xMiAwLC0xMiAwLC02IDYsMCAxMiwwIDEyLDAgMTg4LDAgMTg4LDAgMTk0LDAgMjAwLC02IDIwMCwtMTIgMjAwLC0xMiAyMDAsLTMyIDIwMCwtMzIgMjAwLC0zOCAxOTQsLTQ0IDE4OCwtNDQiLz4KPHRleHQgdGV4dC1hbmNob3I9Im1pZGRsZSIgeD0iMTAwIiB5PSItMjUuNCIgZm9udC1mYW1pbHk9IkFyaWFsIiBmb250LXNpemU9IjEyLjAwIiBmaWxsPSIjZWZmNmZmIj5SdW4gYXBwcm92ZWQgc3RlcHM8L3RleHQ+Cjx0ZXh0IHRleHQtYW5jaG9yPSJtaWRkbGUiIHg9IjEwMCIgeT0iLTEyLjQiIGZvbnQtZmFtaWx5PSJBcmlhbCIgZm9udC1zaXplPSIxMi4wMCIgZmlsbD0iI2VmZjZmZiI+UmVwb3J0IG91dGNvbWVzIGFuZCBsb2cgYWN0aXZpdHk8L3RleHQ+CjwvZz4KPCEtLSB2ZXJpZnkmIzQ1OyZndDtleGVjdXRlIC0tPgo8ZyBpZD0iZWRnZTciIGNsYXNzPSJlZGdlIj4KPHRpdGxlPnZlcmlmeSYjNDU7Jmd0O2V4ZWN1dGU8L3RpdGxlPgo8cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiM3YmFjY2QiIGQ9Ik0xMzYuOCwtODQuODZDMTMwLjczLC03NC42NiAxMjIuOSwtNjEuNDkgMTE2LjAyLC00OS45MiIvPgo8cG9seWdvbiBmaWxsPSIjN2JhY2NkIiBzdHJva2U9IiM3YmFjY2QiIHBvaW50cz0iMTE3LjgsLTQ4LjQ3IDExMi41MiwtNDQuMDUgMTEzLjg5LC01MC44IDExNy44LC00OC40NyIvPgo8dGV4dCB0ZXh0LWFuY2hvcj0ibWlkZGxlIiB4PSIxNDAuNSIgeT0iLTYyIiBmb250LWZhbWlseT0iQXJpYWwiIGZvbnQtc2l6ZT0iMTAuMDAiIGZpbGw9IiNjNGQ2ZTkiPiBWYWxpZDwvdGV4dD4KPC9nPgo8L2c+Cjwvc3ZnPgo=" alt="Workflow approval" /></p>
+<p>Windows control accepts a bounded vocabulary. The preview and
+confirmation are separate requests. Server permissions are checked again
+before execution. A cancelled preview does not authorize execution. An
+approved sequence can partially complete if a later Windows operation
+fails. Check each result. The assistant cannot roll back arbitrary
+external effects.</p>
+<p>Agent planner proposals are separately restricted to supported reads
+and drafts. Voice routes use fixed topics. Scheduled jobs evaluate fixed
+local conditions and may add a task, leaving Windows workflow execution
+for explicit review.</p>
+</section>
+<section id="code-map" class="level2">
+<h2>Code map</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Concern</th>
+<th>Start here</th>
+<th>What to inspect</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Startup</td>
+<td>NEXUS.cmd, run.py</td>
+<td>Setup, single process marker, server readiness</td>
+</tr>
+<tr class="even">
+<td>API boundary</td>
+<td>nexus/app.py, schemas.py</td>
+<td>Origin, request size, token, input validation</td>
+</tr>
+<tr class="odd">
+<td>Persistence</td>
+<td>nexus/db.py, recovery.py</td>
+<td>Connections, indexes, WAL and verified backups</td>
+</tr>
+<tr class="even">
+<td>Chat and memory</td>
+<td>providers.py, knowledge.py, recall.py, context_cards.py</td>
+<td>Routing, review and provider context</td>
+</tr>
+<tr class="odd">
+<td>Tools and plans</td>
+<td>agent.py, automation.py, planning.py</td>
+<td>Typed actions, expiry and confirmation</td>
+</tr>
+<tr class="even">
+<td>Scheduling</td>
+<td>proactive.py, jobs.py</td>
+<td>Daily claim, transactional writes, deduplication</td>
+</tr>
+<tr class="odd">
+<td>Dashboard</td>
+<td>web/assets/app.js, dashboard.js, guide.js</td>
+<td>Section changes, limited Home summary, help dialog</td>
+</tr>
+<tr class="even">
+<td>Phone</td>
+<td>nexus/phone.py, mobile/</td>
+<td>Pairing and narrow mobile surface</td>
+</tr>
+<tr class="odd">
+<td>Integrations</td>
+<td>integrations.py, calendar.js</td>
+<td>Bounded previews and calendar text escaping</td>
+</tr>
+<tr class="even">
+<td>Defensive labs</td>
+<td>soc.py, support.py, azure_view.py</td>
+<td>Synthetic cases, evidence and optional inventory</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="resource-choices" class="level2">
+<h2>Resource choices</h2>
+<p>The Home API uses a single read transaction to count open tasks and
+retrieve only three open items and three recent chat titles. The full
+task view remains available on demand. Hidden tabs skip periodic display
+updates. Background scheduling and backups continue independently.
+Polling for system metrics is skipped on Home if the PC panel is hidden.
+The local model runs separately and may require more memory than the web
+application itself.</p>
+</section>
+<section id="learning-sequence" class="level2">
+<h2>Learning sequence</h2>
+<p>Follow one task from the browser form into SQLite, then read
+tests/test_app.py. Compare the offline request with reviewed memory in
+tests/test_cards.py. Run the isolated benchmark and inspect the query in
+tests/test_release.py. Finally restore a sample snapshot into a separate
+directory and explain why a successful copy alone is insufficient
+evidence of recoverability.</p>
+</section>
+</section>
+<section id="portfolio-case-study" class="level1">
+<h1>Portfolio case study</h1>
+<section id="nexus-ai--personal-automation-and-defensive-it-workspace"
+class="level2">
+<h2>NEXUS AI · Personal automation and defensive IT workspace</h2>
+<p><strong>Problem.</strong> A student using a Windows laptop with 8 GB
+of RAM wanted one place for study plans, task tracking, basic
+troubleshooting and SOC practice. Everyday use needed to work without a
+paid AI subscription or an always-on VM.</p>
+<p><strong>My role.</strong> I defined the requirements, chose the
+features and tested successive releases on my own setup. I used AI
+assistance for implementation, debugging and automated tests. I
+prioritized local operation, review before sensitive actions and a
+private mobile companion.</p>
+<p><strong>Design.</strong> The desktop runs FastAPI and SQLite on
+loopback. It routes supported commands locally and offers optional model
+providers. A separate mobile API limits access to selected operations.
+Scheduled checks can add tasks, while Windows workflows require
+approval. Online SQLite backups are checked before recovery into a
+separate folder.</p>
+<p><strong>Evidence.</strong> See the test report and rerun
+scripts/benchmark.py. The synthetic comparison measures API work only.
+It does not predict laptop responsiveness or model speed.</p>
+</section>
+<section id="cv-entry" class="level2">
+<h2>CV entry</h2>
+<p><strong>NEXUS AI | Personal project | Python, FastAPI, SQLite,
+JavaScript, PowerShell</strong></p>
+<ul>
+<li>Defined and tested an AI-assisted personal workspace combining local
+task management, document search, defensive SOC exercises and Windows
+monitoring.</li>
+<li>Designed permission requirements for approved Windows workflows and
+private phone access, with separate review for cloud context.</li>
+<li>Used automated regression tests and sample data to evaluate
+upgrades, scheduled task deduplication and backup recovery.</li>
+</ul>
+<p>Use only statements you can explain and reproduce. Add a repository
+link only after publishing and checking the repository.</p>
+</section>
+<section id="linkedin-project-description" class="level2">
+<h2>LinkedIn project description</h2>
+<p>I built NEXUS AI as an AI-assisted personal project to explore how IT
+support, productivity and cybersecurity practice can share a lightweight
+Windows workspace. I specified and tested the workflows across multiple
+releases. My main design challenge was keeping useful local tools
+available without giving an AI model unrestricted access to my computer.
+The project includes reviewed actions, private phone pairing, scheduled
+checks and a recovery workflow. I am using the code and tests to deepen
+my understanding of API design, SQLite and access control.</p>
+</section>
+<section id="three-minute-interview-demonstration" class="level2">
+<h2>Three-minute interview demonstration</h2>
+<ol type="1">
+<li><strong>First minute.</strong> In a fresh demo folder, import
+example-lab.txt and run /find DNS. Explain how the result comes from a
+line in a local file.</li>
+<li><strong>Second minute.</strong> Preview an agent morning check.
+Cancel it, then show a synthetic SOC practice case. Explain what makes a
+suggested action different from an authorized one.</li>
+<li><strong>Final minute.</strong> Show the database and backup check.
+Describe how you would test recovery without overwriting live data.
+Finish with the Home performance comparison and its limitations.</li>
+</ol>
+</section>
+<section id="questions-to-prepare-for" class="level2">
+<h2>Questions to prepare for</h2>
+<p><strong>Why SQLite?</strong> A single-user application needs local
+transactions and backups without a separate database server. Multi-user
+deployment would require a new authentication and concurrency
+design.</p>
+<p><strong>What happens if the laptop sleeps?</strong> Background checks
+pause. A scheduled report has a ten-minute window. There is no Windows
+service to wake the laptop.</p>
+<p><strong>How is AI access limited?</strong> Model suggestions are
+validated against supported operations. Desktop actions are controlled
+separately. Reviewed context is optional and should be inspected before
+sharing.</p>
+<p><strong>What remains unverified?</strong> Windows hardware, external
+providers and Tailscale require real-device checks. The project has no
+independent security certification.</p>
+</section>
+<section id="publication-checklist" class="level2">
+<h2>Publication checklist</h2>
+<ul>
+<li>Extract a second untouched copy of the release ZIP in a new folder.
+Keep it separate from the installation you actually run. Use the
+contents inside the NEXUS-AI-V3.0 folder as repository root.</li>
+<li>Check that .gitignore is present and data contains only .gitkeep.
+Review the staged filenames and diff before committing. Never publish
+.env, databases, backup pairs, chats, screenshots of your real
+workspace, device names, codes or access keys.</li>
+<li>Use synthetic examples only. Inspect screenshots for browser tabs,
+account details and paths. Revoke any credential that has ever been
+exposed.</li>
+<li>Decide on licensing and attribution before public release. The
+project does not grant a third-party software license. No repository was
+created or published for you.</li>
+</ul>
+</section>
+</section>
+<section id="v30-release-verification" class="level1">
+<h1>V3.0 release verification</h1>
+<p>The release harness runs on Linux with Python and Node against an
+extracted copy of the ZIP. All data is synthetic. See README.md for
+commands to repeat the regression suites. The in-app local check and
+CHECK.cmd are shorter health checks.</p>
+<section id="scope" class="level2">
+<h2>Scope</h2>
+<ul>
+<li>Import a sample V2.6 installation, preserve the custom profile,
+messages, tasks, workflows, incident records, memory cards, schedules
+and optional simulated configuration. Refuse a second import and handle
+leftover SQLite sidecar files conservatively.</li>
+<li>Start the packaged Uvicorn server on loopback, request the dashboard
+and authenticated APIs, check daily backup creation, run the manual
+backup script and restore to a separate directory. Verify a second
+restore is refused.</li>
+<li>Exercise the local tool router, approval checks, schedule rules,
+input validation, storage safeguards and simulated browser controls. Use
+synthetic providers and speech interfaces. JavaScript syntax checks
+cover all bundled scripts.</li>
+</ul>
+</section>
+<section id="performance-sample" class="level2">
+<h2>Performance sample</h2>
+<p>Run scripts/benchmark.py for a repeatable comparison. The sample used
+1,000 generated open tasks and 100 conversations in a temporary
+database. After one warm-up, 20 in-process HTTPX ASGI requests or
+request pairs were timed. The full task and conversation endpoints
+returned 104,467 bytes combined with a median of 13.59 ms. The compact
+Home endpoint returned 340 bytes with a median of 1.70 ms. Python
+resident memory at the end of this run was 49.7 MiB.</p>
+<p>These are synthetic API measurements in the build environment. They
+exclude the normal browser, background workers, network, AI inference
+and the rest of Windows. They do not establish peak RAM use, model
+compatibility or whole-page performance on an 8 GB laptop.</p>
+</section>
+<section id="real-device-acceptance" class="level2">
+<h2>Real-device acceptance</h2>
+<ol type="1">
+<li>Test NEXUS.cmd on Windows 11 with the old server stopped. Verify
+version, a task, chat history and profile. Test Ctrl+F5, browser
+restart, sidebar, quick guide and shutdown.</li>
+<li>Use a harmless Windows workflow and cancel the preview. Try a single
+approved program only if desired. Revoke permissions afterward.</li>
+<li>Try device speech and Stop. Test live AI only with appropriate
+consent. Verify scheduled work after sleep, manual backups and
+separate-folder recovery on NTFS.</li>
+<li>Re-pair Pocket in Safari. Test a sample task, revoke access and stop
+PHONE.cmd. Check calendar export and the configured mail handler
+separately.</li>
+</ol>
+<p>Physical Windows, browser rendering, voice hardware, third-party
+accounts, network pairing and iPhone operation require separate
+verification. Passing local tests is not an independent security
+audit.</p>
+</section>
+</section>
+<section id="backups-and-recovery-for-nexus-30" class="level1">
+<h1>Backups and recovery for NEXUS 3.0</h1>
+<section id="first-check" class="level2">
+<h2>First check</h2>
+<p>Open Profile &amp; settings → Reliability &amp; security. Wait for
+startup backup activity to finish, then click Check database &amp;
+latest backup. If there is no snapshot, select Back up now. A successful
+check confirms SQLite integrity, required tables and basic relationships
+at the time of inspection. It cannot guarantee that your records are
+complete or that the disk will remain healthy.</p>
+</section>
+<section id="daily-protection" class="level2">
+<h2>Daily protection</h2>
+<p>Daily snapshots are enabled by default. A separate local thread
+checks when the server starts and roughly every 15 minutes, using the
+laptop date. There is no need to leave the browser open. The machine
+must be awake with NEXUS running. No service, cloud drive or Windows
+scheduled task is installed. If you pause and then resume, the next
+check may take 15 minutes. Missed days are not recreated.</p>
+<p>A successful automatic backup keeps the seven newest automatic
+snapshots. Unrecognized files, manual snapshots and older snapshots with
+mismatched checksums are excluded from automatic deletion. If a backup
+fails, check free storage, file permissions and that the database is
+readable. The copy requires at least the database size plus 64 MiB of
+free space on the destination drive. Use a private local NTFS folder
+with hard-link support. A failed or interrupted run can leave partial
+.tmp files or a checksum without a matching database. These are not
+restore points.</p>
+<p>Back up now and BACKUP.cmd create manual snapshots. Each V3.0
+snapshot includes a .db file and a matching .sha256 file in
+data\backups. Keep the filenames unchanged. A checksum helps detect
+accidental changes. Anyone able to change both files could replace both,
+so only use your own trusted copies.</p>
+<p>The database contains personal material including profile, chats,
+uploaded document text, schedules, notes, messages and audit records. It
+can contain secrets you entered yourself. The separate .env
+configuration, original documents, browser settings, pairing sessions,
+model files and program code are excluded. Backups are not encrypted by
+NEXUS. Use a private Windows account and protect the storage. A second
+copy on the same disk cannot protect against theft or disk failure. Copy
+a verified pair to a separate private, protected drive. Deleting records
+later does not remove them from existing copies.</p>
+</section>
+<section id="restore-without-overwriting-your-current-installation"
+class="level2">
+<h2>Restore without overwriting your current installation</h2>
+<ol type="1">
+<li>If possible, revoke iPhone access. Stop PHONE.cmd with Ctrl+C and
+stop the desktop server. Keep the original folder and all database and
+journal files.</li>
+<li>Extract a second clean copy of the V3.0 ZIP in another private
+location. Give the folder a distinct name, such as NEXUS-Recovered.</li>
+<li>In that fresh folder run SETUP.cmd. Do not run START.cmd or
+UPGRADE.cmd there yet. Setup downloads Python dependencies.</li>
+<li>Run RESTORE.cmd in the fresh folder. Drag the chosen backup .db into
+the prompt, or paste its full path. Keep its .sha256 beside it. Type
+RESTORE to confirm. Only original legacy nexus-YYYYMMDD-HHMMSS-ffffff.db
+files from earlier versions can be checked without a checksum. Never use
+the live database as input.</li>
+<li>After success, run START.cmd in the recovered folder. Review your
+latest task, chat and memory. Check the restored database from Profile
+&amp; settings. Existing database or journal files block recovery. If a
+recovery attempt fails, leave the original intact and retry in a new
+clean copy using an earlier trusted snapshot.</li>
+<li>Desktop permission preferences reset to safe defaults. Advanced
+automation and recurring automatic task rules are paused. Review them
+manually before enabling. Routines and reminders may still appear. Check
+the daily backup setting, pair your phone again, and configure eligible
+providers separately if desired. No changes are merged between
+installations.</li>
+</ol>
+<p>An ordinary version upgrade uses UPGRADE.cmd instead. It keeps your
+saved permissions and schedules. Older backup folders stay in the older
+installation.</p>
+</section>
+<section id="access-review" class="level2">
+<h2>Access review</h2>
+<p>Revoke phone and desktop permissions clears the current phone pairing
+and code, disables app launches and Windows shortcuts, and clears folder
+approvals. Close any remaining PHONE.cmd terminal separately. This does
+not terminate actions already started, close an application, disable
+cloud configuration, pause automation or remove previously copied data.
+Review other open browser tabs before saving settings. Loopback and
+browser checks do not isolate the app from another process running under
+your own Windows account.</p>
+</section>
+</section>
+<section id="troubleshooting-on-windows-11" class="level1">
+<h1>Troubleshooting on Windows 11</h1>
+<section id="setup-wont-start" class="level2">
+<h2>Setup won't start</h2>
+<p>Extract the ZIP completely. Right-click the ZIP in Properties and
+choose Unblock if Windows flags the archive and you trust its source. Do
+not disable antivirus. Open PowerShell in the extracted folder and run
+<code>py -3 --version</code>. Install Python 3.11/3.12 if absent, open a
+new terminal, rerun SETUP.cmd. If the virtual environment was created
+with the wrong Python, stop the app and remove only the .venv directory,
+then rerun setup. This does not delete data.</p>
+</section>
+<section id="pip-cannot-install" class="level2">
+<h2>pip cannot install</h2>
+<p>Internet access to PyPI is necessary. Check the network and proxy
+policy. Copy the exact terminal error. Don't bypass TLS verification.
+Setup does not download the optional model.</p>
+</section>
+<section id="browser-says-connection-refused" class="level2">
+<h2>Browser says connection refused</h2>
+<p>Keep the START terminal open. Wait for the Uvicorn startup message
+and refresh <a href="http://127.0.0.1:8765">http://127.0.0.1:8765</a>.
+If port 8765 is occupied, stop NEXUS and choose another unused local
+port in .env (NEXUS_PORT=8875), then restart using the launcher. Do not
+expose it externally. If a token error occurs after a restart, refresh
+the whole dashboard.</p>
+</section>
+<section id="ollama-offline-or-model-missing" class="level2">
+<h2>Ollama offline or model missing</h2>
+<p>Start Ollama, run <code>ollama list</code>, and compare the model tag
+to NEXUS_MODEL in .env. Pull the selected model if absent. Restart NEXUS
+after config changes. If the chat times out, close nonessential
+applications and try a shorter prompt/smaller model. System tools, tasks
+and notes still work without Ollama.</p>
+</section>
+<section id="cloud-unavailable" class="level2">
+<h2>Cloud unavailable</h2>
+<p>Expected by default. Do not enable cloud simply to fix local chat. If
+you voluntarily enable cloud, check the provider's API model ID, key and
+quota; do not post keys in support chats. Groq also supports optional
+consent for the current tab.</p>
+</section>
+<section id="stop-and-back-up" class="level2">
+<h2>Stop and back up</h2>
+<p>Ctrl+C in the START terminal is the best graceful stop. STOP.cmd
+refuses a mismatched process marker and terminates only a matching
+recorded NEXUS process; this may be abrupt. If it refuses, use the
+original terminal. BACKUP.cmd creates a consistent SQLite backup, even
+if the app is running. Restore only while stopped (README). If NEXUS
+refuses to start because of a stale server marker, verify no NEXUS
+process is running before removing only data/server.json.</p>
+</section>
+<section id="reminders-and-remote-access" class="level2">
+<h2>Reminders and remote access</h2>
+<p>The dashboard displays alerts while open. Background reports can run
+while the terminal is running and the laptop is awake. For Pocket use
+docs/IPHONE.md. Keep the desktop local and never enable router port
+forwarding.</p>
+</section>
+<section id="what-to-share-when-requesting-help" class="level2">
+<h2>What to share when requesting help</h2>
+<p>Windows version, Python version, setup/start error messages, model
+tag and the available RAM shown in the dashboard. Redact usernames, file
+paths if sensitive, personal notes, API keys and anything
+confidential.</p>
+</section>
+<section id="the-upgrade-says-a-database-already-exists" class="level2">
+<h2>The upgrade says a database already exists</h2>
+<p>Stop the app. Preserve both folders. Extract a fresh copy into a new
+empty directory and run UPGRADE.cmd before START.cmd. Paste the full
+path of the intended old folder if prompted. To use different folders
+for different versions, keep only one running at a time.</p>
+</section>
+<section id="no-filename-matches" class="level2">
+<h2>No filename matches</h2>
+<p>Save approved folders in Profile &amp; settings. Use at least two
+characters. Redirected or OneDrive-managed folders might be skipped. For
+text searches, import the file into Notes &amp; documents and use /find
+instead.</p>
+</section>
+<section id="connection-recovery" class="level2">
+<h2>Connection recovery</h2>
+<p>If the dashboard says Disconnected, keep the terminal open and use
+Check connection. If the Python server exited, run START.cmd in the V3.0
+folder. Copy unsaved drafts and reload if the session token changed.
+Check the ticket queue or chat history before repeating a request. If
+another version is open, stop it from its own folder first. Refresh
+preserves the current section.</p>
+<p>If Windows events says unavailable, try the practice case and verify
+that the current account can read the channel in Event Viewer. Local
+policy, a disabled channel or a timeout can prevent collection. Do not
+disable security controls or run the dashboard as administrator. No
+matching events means the query returned none within the window. The
+dashboard is an on-demand viewer.</p>
+<p>If the DNS check fails, check Wi-Fi and whether access requires a
+proxy or captive portal. It uses a fixed destination. Corporate networks
+may disallow direct requests. No internet test runs in the
+background.</p>
+<p>If a case has changed, copy your note, reopen the ticket and compare
+the current timeline before resubmitting. Downloads contain only saved
+changes and your edits to the export preview.</p>
+</section>
+<section id="windows-control" class="level2">
+<h2>Windows control</h2>
+<ul>
+<li>If the new menu is missing, check the 3.0 badge and refresh with
+Ctrl+F5. Keep only one release running.</li>
+<li>If Study mode is blocked, check the approved Windows apps box and
+click Save permissions. Try Daily check to verify the rest of the
+workflow.</li>
+<li>If a Settings page or folder is blocked, check the separate Windows
+shortcuts switch. Approve only folders you want to use. OneDrive
+redirection may make a folder unavailable. Open it manually
+instead.</li>
+<li>If the preview expires, review and approve a new one. If the
+connection drops during execution, inspect open applications, task
+history and Activity log before repeating the request.</li>
+<li>To cancel a pending focus reminder, mark the corresponding task done
+or delete it. Enable dashboard reminders for alerts.</li>
+</ul>
+</section>
+<section id="voice-issues" class="level2">
+<h2>Voice issues</h2>
+<p>See VOICE.md for recognition modes, microphone access, local voices
+and privacy.</p>
+<p>For a missing database, low storage, backup error or failed check,
+preserve the complete installation and see RECOVERY.md. Use your own
+local NTFS drive. If the browser does not open automatically, type <a
+href="http://127.0.0.1:8765">http://127.0.0.1:8765</a> in the address
+bar while the terminal is open.</p>
+</section>
+</section>
+<section id="security-and-scope" class="level1">
+<h1>Security and scope</h1>
+<p>NEXUS is intended for a trusted, single-user Windows session. Leave
+the desktop on loopback. Do not expose it using public tunnels, router
+forwarding or a shared server. Local processes running as the user can
+access the database, settings and session. Request guards provide
+browser isolation, not a password boundary.</p>
+<p>Keep Windows actions and cloud features disabled until needed.
+Recheck permissions after migration. The dashboard can revoke the
+current Pocket pairing, folder approvals and Windows shortcuts. This
+does not stop already launched programs, revoke provider credentials or
+turn off the external Tailscale process. Review optional Groq session
+consent. Browser speech services have separate privacy rules.</p>
+<p>The database and configuration are plain text or unencrypted SQLite.
+Use appropriate device protection, private working directories and
+separate protected backups. A checksum detects accidental change and
+cannot authenticate a file from an untrusted source. Use only your own
+trusted backups. Revoking a key at its provider is necessary if it was
+disclosed.</p>
+<p>Use only fictional records in a public demonstration. Redact contact
+details, hostnames, Tailscale addresses, pairing codes, audit details
+and API keys. Keep any issue report private until sensitive information
+has been removed. No independent security audit or production deployment
+certification is claimed.</p>
+</section>
+</main></html>

@@ -1,0 +1,3 @@
+Networking lab notes
+DNS resolves domain names to records such as IP addresses.
+DHCP can assign network configuration to devices.

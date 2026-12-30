@@ -1,0 +1,28 @@
+NEXUS AI 3.0 | Windows 11 | Stable Edition
+
+Coming from V2.6
+1. In the old dashboard revoke iPhone access if enabled. Stop PHONE.cmd
+   with Ctrl+C. Run BACKUP.cmd in V2.6. Keep both the .db and .sha256.
+2. Stop V2.6 with Ctrl+C in the server terminal or STOP.cmd.
+3. Extract the ZIP completely to a private local NTFS folder beside V2.6.
+   Keep the original folder and both versions' data separate.
+4. Double-click NEXUS.cmd in NEXUS-AI-V3.0. Choose 1 for upgrade.
+   If asked, give the old folder containing data\nexus.db.
+   Press Enter to skip optional cloud transfer. Do not paste API keys.
+5. Keep the server terminal open. Refresh http://127.0.0.1:8765 with Ctrl+F5.
+   Look for 3.0, your saved profile and tasks. Click ? > Run local check.
+   If the initial backup is still working, try again in a moment.
+6. Next time just run NEXUS.cmd. Pair Pocket again if desired.
+
+Clean installation
+Use 64-bit Python 3.11 or 3.12 with pip and venv, and an internet connection
+for package setup. Double-click NEXUS.cmd and choose 2. No administrator
+account, AI key, VM or Azure subscription is needed for local tools.
+
+Recovery
+Choose 3 only in a separate new installation. See docs/RECOVERY.md first.
+Never overwrite a live database. Older backup folders stay where they are.
+
+Help
+Open HANDBOOK.html offline. CHECK.cmd tests a temporary database and checks
+the current one if present. The original START.cmd and UPGRADE.cmd still work.
