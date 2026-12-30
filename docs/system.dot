@@ -1,0 +1,23 @@
+digraph system {
+ graph [bgcolor="#0d1928",pad=0.32,nodesep=.32,ranksep=.53,rankdir=TB]
+ node [shape=box,style="rounded,filled",fontname="Arial",fontsize=13,fillcolor="#1a3047",fontcolor="#eff6ff",color="#456481",margin=".20,.13"]
+ edge [fontname="Arial",fontsize=10,fontcolor="#c4d6e9",color="#7baccd",arrowsize=.65]
+ desk[label="Desktop browser\n127.0.0.1:8765"]
+ phone[label="iPhone · Safari\nPrivate Tailscale HTTPS"]
+ api[label="Desktop FastAPI\nSession and origin checks",fillcolor="#144940",color="#59cdb2"]
+ pocket[label="Pocket · 127.0.0.1:8766\nIdentity and pairing checks",fillcolor="#144940",color="#59cdb2"]
+ db[label="SQLite · local data\nTasks, chats, notes, audit"]
+ tools[label="Local tools\nApproved Windows actions"]
+ models[label="Optional providers\nOllama or external AI"]
+ backup[label="Verified snapshots\nPrivate local storage"]
+ jobs[label="Background worker\nReports and task rules"]
+ desk->api[label=" Same origin"]
+ phone->pocket[label=" Serve :8443"]
+ api->db; api->tools[label=" Permission checks"]; api->models[style=dashed,label=" Selected context"]
+ pocket->db[label=" Limited task and note routes"]
+ pocket->models[style=dashed,label=" Optional chat"]
+ db->backup[label=" Online copy"]
+ jobs->db[label=" Scheduled work"]
+ {rank=same; db; tools; models}
+ {rank=same; jobs; backup}
+}

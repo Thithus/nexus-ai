@@ -1,0 +1,12 @@
+digraph approval {
+ graph [bgcolor="#0d1928",pad=0.35,nodesep=.28,ranksep=.4]
+ node [shape=box,style="rounded,filled",fontname="Arial",fontsize=12,fillcolor="#1a3047",fontcolor="#eff6ff",color="#456481",margin=".18,.12"]
+ edge [fontname="Arial",fontsize=10,fontcolor="#c4d6e9",color="#7baccd",arrowsize=.65]
+ goal[label="Windows control · choose steps"]
+ check[label="Validate allowed steps\nand current permissions"]
+ ask[label="Show preview and request approval",fillcolor="#144940",color="#59cdb2"]
+ verify[label="Check approval and permissions"]
+ stop[label="Stop without starting steps",fillcolor="#532f39",color="#d39297"]
+ execute[label="Run approved steps\nReport outcomes and log activity",fillcolor="#144940",color="#59cdb2"]
+ goal->check;check->ask[label=" Allowed"];check->stop[label=" Denied"];ask->stop[label=" Cancel"];ask->verify[label=" Approve"];verify->stop[label=" Expired or invalid"];verify->execute[label=" Valid"]
+}
