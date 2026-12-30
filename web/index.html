@@ -1,0 +1,456 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="nexus-token" content="__TOKEN__"><title>NEXUS AI</title><link rel="stylesheet" href="/assets/style.css?v=300"><script defer src="/assets/voice.js?v=300"></script><script defer src="/assets/app.js?v=300"></script><script defer src="/assets/soc.js?v=300"></script><script defer src="/assets/azure.js?v=300"></script><script defer src="/assets/agent.js?v=300"></script><link rel="stylesheet" href="/assets/dashboard.css?v=300"><script defer src="/assets/dashboard.js?v=300"></script><script defer src="/assets/cards.js?v=300"></script><script defer src="/assets/jobs.js?v=300"></script><script defer src="/assets/calendar.js?v=300"></script><script defer src="/assets/integrations.js?v=300"></script><script defer src="/assets/reliability.js?v=300"></script><script defer src="/assets/guide.js?v=300"></script></head>
+<body><button id="scrim" hidden aria-label="Close menu"></button>
+<aside id="sidebar"><div class="brand"><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#65e2c1"/><path d="M9 26V10l18 16V10" stroke="#082b29" stroke-width="4" stroke-linejoin="round" fill="none"/></svg><span>NEXUS</span><small>3.0</small></div>
+<button id="open-find" aria-label="Search NEXUS" title="Search NEXUS"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3a7 7 0 1 0 .01 0M15 15l6 6"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<nav id="nav" aria-label="Main"><div class="nav-label">Workspace</div><button data-page="overview" class="active" aria-label="Home" title="Home"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 12 3l9 7v10H15v-7H9v7H3Z"/></svg><span>Home</span></button><button data-page="agent" aria-label="Agent" title="Agent"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></svg><span>Agent</span></button><button data-page="chat" aria-label="Assistant" title="Assistant"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H9l-6 4V5a1 1 0 0 1 1-1M8 9h8M8 13h5"/></svg><span>Assistant</span></button><button data-page="day" aria-label="My day" title="My day"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4ZM8 3v5m8-5v5M4 11h16M8 15h2m4 0h2"/></svg><span>My day</span></button><button data-page="tasks" aria-label="Tasks & reminders" title="Tasks & reminders"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4V4h12M8 11l4 4 9-11"/></svg><span>Tasks & reminders</span></button><button data-page="memory" aria-label="Notes & documents" title="Notes & documents"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5ZM3 8h4m-4 4h4m-4 4h4m4-8h5m-5 4h4"/></svg><span>Notes & documents</span></button><button data-page="integrations" title="Integrations" aria-label="Integrations"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg><span>Integrations</span></button><button data-page="pulse" aria-label="Proactive" title="Proactive"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg><span>Proactive</span></button><div class="nav-label">Tools</div><button data-page="control" aria-label="Windows control" title="Windows control"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v13H3ZM8 21h8m-4-4v4M7 8l3 3-3 3m6-1h4"/></svg><span>Windows control</span></button><button data-page="system" aria-label="System & network" title="System & network"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5ZM9 9h6v6H9ZM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg><span>System & network</span></button><button data-page="soc" aria-label="SOC workspace" title="SOC workspace"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v6q1 6 9 10 8-4 9-10V6ZM8 12l3 3 5-6"/></svg><span>SOC workspace</span></button><button data-page="desk" aria-label="IT support" title="IT support"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-3a9 9 0 0 1 18 0v6q0 4-5 4h-4M3 12h4v6H3ZM21 12h-4v6h4"/></svg><span>IT support</span></button><button data-page="azure" aria-label="Azure lab" title="Azure lab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18a5 5 0 0 1 0-10 7 7 0 0 1 13 2 4 4 0 0 1 0 8Z"/></svg><span>Azure lab</span></button><button data-page="lab" id="lab-nav" hidden aria-label="Ubuntu homelab" title="Ubuntu homelab"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 20a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1l-6-10V3M8 14h8"/></svg><span>Ubuntu homelab</span></button><div class="nav-label">Manage</div><button data-page="phone" aria-label="iPhone access" title="iPhone access"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10q1 0 1 2v16q0 2-1 2H7q-1 0-1-2V4q0-2 1-2M11 18h2"/></svg><span>iPhone access</span></button><button data-page="profile" aria-label="Profile & settings" title="Profile & settings"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20a8 7 0 0 1 16 0M12 3a4 4 0 1 0 .01 0Z"/></svg><span>Profile & settings</span></button><button data-page="audit" aria-label="Activity log" title="Activity log"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5v5h5M3 10a9 9 0 1 1 1 7m8-10v5l3 2"/></svg><span>Activity log</span></button></nav>
+</aside>
+<main><header class="topbar"><button id="menu-toggle" title="Toggle sidebar" aria-label="Toggle sidebar" aria-controls="sidebar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4ZM10 5v14"/></svg></button><h1 id="heading" tabindex="-1">Home</h1>
+<span id="connection" class="pill">Connecting…</span>
+<button data-go="pulse" id="alerts-link" aria-label="Reminders" title="Reminders"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17h14l-1-4V9a6 6 0 0 0-12 0v4ZM10 20q2 2 4 0"/></svg></button>
+<button id="customize" title="Customize dashboard" aria-label="Customize dashboard"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h8m4 0h6M3 17h3m4 0h11M11 5h4v4h-4ZM6 15h4v4H6Z"/></svg></button>
+<button id="guide-open" title="Quick guide and system check" aria-label="Quick guide and system check">?</button><button id="avatar" data-go="profile" aria-label="Profile and settings" title="Profile and settings">N</button></header>
+<dialog id="guide-box" aria-labelledby="guide-title">
+<div class="article-head"><span id="guide-version"></span><button id="guide-close">Close</button></div>
+<h2 id="guide-title"></h2><p id="guide-tip"></p>
+<div id="guide-links"></div><button class="primary" id="guide-check">Run local check</button>
+<p id="guide-result" role="status">Checks the server, database and latest backup. No external requests.</p>
+<small>For the full guide, open USER-GUIDE.md in your project folder.</small></dialog>
+<button id="due-alert" hidden></button>
+<dialog id="layout-box"><div class="article-head"><h2>Customize home</h2><button id="layout-close">Done</button></div>
+<p>Changes are saved in this browser.</p>
+<label><input id="show-chats" type="checkbox" checked> Recent chats</label>
+<label><input id="show-pc" type="checkbox" checked> System readings</label>
+<label><input id="show-ai" type="checkbox" checked> AI connections and usage</label>
+<label><input id="dense" type="checkbox"> Compact spacing</label>
+<button id="layout-reset">Restore defaults</button></dialog>
+<article id="recovery" hidden><strong>Connection interrupted</strong><p>Keep the START.cmd terminal open. If it stopped, run START.cmd in V3.0. Copy any unsaved drafts before reloading.</p><button id="retry">Check connection</button> <button id="reload">Reload dashboard</button></article><div id="notice" role="status" hidden></div>
+<section id="agent" class="page" hidden>
+<article class="deskHero">
+<div class="eyebrow">NEXUS 2.0 · AGENT</div>
+<h2>What would you like to get done?</h2>
+<form id="agent-form">
+<textarea id="agent-goal" rows="3" maxlength="900" required aria-label="Agent request" placeholder="Start my day then check my PC"></textarea>
+<div class="quick"><select id="agent-provider" aria-label="Planner"><option value="offline">Offline · local tools</option><option value="local">AI planner · Ollama</option><option value="groq">AI planner · Groq</option></select>
+<button class="primary" id="agent-preview">Preview steps</button><button type="button" id="agent-clear">Clear</button></div>
+<p id="agent-mode"></p></form>
+<div class="quick" id="agent-examples">
+<button data-example="Start my day then check my PC">Morning check</button>
+<button data-example="Study DNS">Study DNS</button>
+<button data-example="Show my tickets then check my network">IT review</button>
+<button data-example="Find DNS then add task: Review DNS records then remember that I prefer short networking exercises">Search and save</button>
+</div>
+<p id="agent-status" role="status"></p>
+</article>
+<div class="deskGrid">
+<article><div class="article-head"><h2 id="agent-heading">Plan preview</h2></div>
+<div id="agent-list"><p>Use an example above or write a request. Separate steps with “then”.</p></div>
+<div class="quick" id="agent-actions" hidden><button class="primary" id="agent-run">Approve and run</button><button id="agent-cancel">Cancel</button></div>
+</article>
+<div><article><h2>Run history</h2><small>Latest 20 runs · tool names and outcomes only</small>
+<div id="agent-history"></div></article>
+<article><h2>More tools</h2><p>Open a workspace for additional permissions and live checks.</p>
+<div class="quick"><button data-go="control">Windows control</button><button data-go="soc">SOC</button><button data-go="azure">Azure</button><button data-go="memory">Documents</button><button data-go="chat">Assistant</button></div></article></div>
+</div></section>
+<section id="overview" class="page">
+<div class="hero home-hero">
+<div class="home-main"><div class="eyebrow" id="today"></div><h2 id="welcome">Welcome</h2>
+<p id="home-summary">Preparing your day…</p>
+<form id="home-form"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6Z"/></svg><input id="home-text" maxlength="4000" placeholder="Ask a question or plan a task…" aria-label="Draft a message">
+<button type="button" id="home-agent" title="Review a multi-step request">Agent</button><button class="primary">Chat <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button></form></div></div>
+<div class="launches">
+<button id="brief"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4ZM8 3v5m8-5v5M4 11h16M8 15h2m4 0h2"/></svg>Daily briefing</button>
+<button id="quick-task"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12v8H4V4h12M8 11l4 4 9-11"/></svg>Add task</button>
+<button id="quick-note"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5ZM3 8h4m-4 4h4m-4 4h4m4-8h5m-5 4h4"/></svg>Quick note</button>
+<button id="build-plan"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h3v3H3Zm0 6h3v3H3Zm0 6h3v3H3Zm7-10h11m-11 6h8m-8 6h6"/></svg>Build a plan</button></div>
+<div class="home-grid" id="daily-grid">
+<article><div class="article-head"><h2>Up next <small id="open-count"></small></h2><button data-go="tasks">All tasks →</button></div>
+<div id="home-next"></div><div id="upcoming"></div></article>
+<article id="chats-card"><div class="article-head"><h2>Recent chats</h2><button data-go="chat">Assistant →</button></div><div id="home-recent"></div></article>
+</div><div id="pc-wrap">
+<div class="article-head"><h2>On this PC</h2><button data-go="system">View system →</button></div>
+<div class="stats" id="stats"></div>
+</div><div id="ai-wrap" class="home-grid"><article><h2>AI connections</h2><div id="readiness">Checking Ollama…</div><button id="check-model">Refresh model status</button></article>
+<article class="usage"><small>Groq requests today · UTC</small><strong id="quota">—</strong><progress id="meter" max="40" value="0"></progress><small>NEXUS daily limit</small></article></div>
+</section>
+<dialog id="memory-box" aria-labelledby="memory-heading">
+<div class="article-head"><h2 id="memory-heading">Review memory</h2><button id="cancel-memory">Cancel</button></div>
+<p id="memory-info"></p><pre id="memory-question"></pre>
+<div id="suggestions"></div><div class="article-head"><strong id="memory-count"></strong><button id="use-memory" class="primary" disabled>Send selected</button></div>
+</dialog>
+<dialog id="plan-box"><div class="article-head"><h2>Build a plan</h2><button id="plan-close">Close</button></div>
+<p>Start with your own steps, a free offline template or an Assistant reply. Edit one action per line. No step runs automatically.</p>
+<div class="quick"><button id="plan-study">Study session</button><button id="plan-it">IT support practice</button><button id="plan-career">Career prep</button></div>
+<label>Steps<textarea id="plan-text" rows="8" placeholder="One task per line"></textarea></label>
+<div class="quick"><label>Optional start<input type="datetime-local" id="plan-start"></label><label>Spacing<select id="plan-gap"><option value="1">Daily</option><option value="7">Weekly</option><option value="0">Same time</option></select></label></div>
+<p id="plan-info" role="status"></p><button class="primary" id="plan-save">Review tasks</button>
+</dialog>
+<dialog id="finder">
+<div class="article-head"><h2>Find in NEXUS</h2><button id="close-find">Close</button></div>
+<div id="jump-pages" aria-label="Jump to a page"></div><form id="find-form"><input id="query-all" type="search" minlength="2" maxlength="80" required placeholder="Search a word or phrase" aria-label="Search workspace"><button class="primary">Search</button></form>
+<p>Open a page above for live information. Chat results below are past messages. Searches stay local.</p><div id="find-list" aria-live="polite"></div>
+</dialog>
+<dialog id="capture-box"><form id="capture-form">
+<div class="article-head"><h2>Save to workspace</h2><button type="button" id="capture-cancel">Cancel</button></div>
+<label>Save as<select id="capture-kind"><option value="note">Note</option><option value="task">Task</option><option value="ticket">IT support ticket</option></select></label>
+<label>Title<input id="capture-title" required></label>
+<label id="capture-content">Text or evidence<textarea id="capture-body" rows="7"></textarea></label>
+<label id="capture-when">Due time (optional)<input id="capture-date" type="datetime-local"></label>
+<p id="capture-info" role="status"></p><button class="primary" id="capture-save">Save locally</button>
+</form></dialog>
+<section id="control" class="page" hidden>
+<article class="deskHero"><div class="eyebrow">LOCAL AUTOMATION</div>
+<h2>Set up your workspace</h2>
+<p>Choose a starter or build your own sequence. Review every step before anything runs.</p>
+<div id="control-permissions"></div><button data-go="profile">Manage permissions</button></article>
+<div class="deskGrid">
+<div><article><h2>Workflows</h2><div id="flows"></div></article>
+<article><h2>Last result</h2><pre id="flow-result" role="status">Choose Preview to review a workflow.</pre></article></div>
+<div><article><h2>Build a workflow</h2>
+<p>Add up to five steps in the order you want them to run.</p>
+<div id="step-menu"></div>
+<ol id="step-list"></ol>
+<form id="flow-form"><label>Workflow name<input required id="flow-name" maxlength="40" placeholder="Networking practice"></label>
+<div class="quick"><button id="flow-save" class="primary">Save workflow</button><button type="button" id="flow-preview">Preview draft</button><button type="button" id="flow-clear">Clear</button></div></form>
+<small>Saving does not run anything. Focus reminders create a task due after the selected interval. Keep NEXUS open for alerts.</small>
+</article></div></div></section>
+<section class="page" id="integrations" hidden>
+<article class="deskHero">
+<div class="eyebrow">Personal integrations</div><h2>From inbox to daily plan</h2>
+<p>Bring in a message or document, review follow-ups and exchange calendar files. No account connection or automatic sending.</p>
+<div class="quick"><button id="jump-mail">Email &amp; documents</button><button id="jump-cal">Calendar</button><button data-go="tasks">Tasks &amp; reminders</button></div>
+</article>
+<article id="source-pane"><h2>Review a message or document</h2>
+<p>Paste text, load a plain-text .eml up to 42 KB, or choose an imported document. Attachments and embedded links stay inactive.</p>
+<div class="transfer-fields"><label>Email file<input type="file" accept=".eml" id="eml-file"></label>
+<label>Document<select id="source-doc"><option value="">Choose a document</option></select></label></div>
+<div class="quick"><button id="source-load">Load document</button><button data-go="memory">Import a document</button><button id="source-clear">Clear source</button></div>
+<label>Source text<textarea id="source-body" rows="6" maxlength="20000" placeholder="Please submit the project report by Friday."></textarea></label>
+<div class="quick"><button class="primary" id="find-actions">Find follow-ups</button><button id="source-note">Save selection as note</button><button id="source-reply">Start reply</button></div>
+<p id="source-info" role="status"></p><div id="source-results"></div></article>
+<article id="draft-pane"><h2>Email draft</h2>
+<p>Review the recipient and text before handing them to your mail app. That app may sync drafts. NEXUS never sends mail.</p>
+<div class="transfer-fields"><label>To (one address)<input id="draft-to" type="email" maxlength="254" autocomplete="off"></label>
+<label>Subject<input id="draft-subject" maxlength="180"></label></div>
+<div class="quick"><button id="draft-request">Request information</button><button id="draft-follow">Follow up</button><button id="draft-confirm">Confirm receipt</button></div>
+<label>Message<textarea id="draft-body" rows="7" maxlength="4000"></textarea></label>
+<div class="quick"><button id="draft-open" class="primary">Open mail app</button><button id="draft-copy">Copy text</button><button id="draft-save">Save as note</button><button id="draft-clear">Clear draft</button></div>
+<p id="draft-info" role="status"></p></article>
+<article id="calendar-pane"><h2>Calendar exchange</h2>
+<p>Import selected one-time events as tasks due at their start time. Check the displayed local time. All-day dates use 09:00. Recurring events are skipped.</p>
+<label>Calendar file (.ics, UTF-8, up to 42 KB)<input type="file" accept=".ics" id="ics-file"></label>
+<p id="ics-info" role="status"></p><div id="ics-list"></div>
+<button id="ics-import" disabled>Import selected events</button>
+<h3>Export upcoming work</h3><p>Choose open tasks with due dates. Each becomes a 30-minute event starting at its deadline. Exported files contain the selected task titles and times.</p>
+<div id="ics-tasks"></div><div class="quick"><button id="ics-export" class="primary">Download .ics</button><button id="ics-refresh">Refresh tasks</button></div>
+<p id="ics-export-info" role="status"></p></article>
+</section>
+<section class="page" id="pulse" hidden>
+<article class="deskHero">
+<div class="eyebrow" id="pulse-clock"></div>
+<h2 id="pulse-summary">Today’s briefing</h2><p id="pulse-tip"></p>
+<div class="quick"><button data-go="day">My day</button><button data-go="tasks">View tasks</button><button id="pulse-refresh">Refresh</button></div>
+</article>
+<article id="jobs-board">
+<div class="article-head"><h2>Advanced automation</h2><button id="jobs-refresh">Refresh runs</button></div>
+<p>Uses laptop time while START.cmd runs. Checks run once per scheduled day, with a 10-minute window. Windows actions always require approval.</p>
+<div class="quick"><button id="job-morning">Morning check</button><button id="job-deadlines">Overdue review</button><button id="job-disk">Storage guard</button></div>
+<form id="job-form">
+<div class="job-fields">
+<label>Automation name<input id="job-name" maxlength="60" required placeholder="Morning check"></label>
+<label>Repeat<select id="job-repeat"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option><option value="weekly">Once a week</option></select></label>
+<label id="job-week" hidden>Day<select id="job-day"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></label>
+<label>Local time<input id="job-time" type="time" required value="08:00"></label>
+<label>Run if<select id="job-if"><option value="always">Always</option><option value="overdue">Tasks are overdue</option><option value="memory">RAM use reaches 90% or more</option><option value="storage">Free storage is below 10 GiB</option></select></label>
+</div>
+<div class="quick" id="job-checks"><label><input type="checkbox" value="smart" checked> Smart selection</label><label><input type="checkbox" value="tasks"> Tasks</label><label><input type="checkbox" value="pc"> PC status</label><label><input type="checkbox" value="battery"> Battery</label><label><input type="checkbox" value="network"> Network</label></div>
+<small id="job-steps"></small>
+<div class="job-fields"><label>Optional follow-up task<input id="job-task" maxlength="160" placeholder="Leave empty for a report only"></label>
+<label>Optional workflow for manual review<select id="job-flow"><option value="">None</option></select></label></div>
+<div class="quick"><button type="button" id="job-test">Preview only</button><button class="primary" id="job-save">Enable schedule</button></div>
+</form>
+<p id="job-feedback" role="status"></p>
+<h3>Schedules</h3><div id="job-list"></div>
+<details id="job-log"><summary>Run history</summary><div id="job-runs"></div></details>
+</article>
+<article><div class="article-head"><h2>Reminder inbox</h2><small id="pulse-state"></small></div>
+<div id="pulse-list"></div></article>
+<div class="deskGrid">
+<article><h2>Alert settings</h2>
+<p>Use laptop time. Keep the dashboard open for alerts. No AI or internet required.</p>
+<form id="pulse-form">
+<div class="quick"><label><input type="checkbox" id="pulse-brief"> Daily briefing</label><input aria-label="Briefing time" type="time" required id="pulse-time"></div>
+<label>Warn before each deadline
+<select id="pulse-lead"><option value="0">At deadline only</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option><option value="120">2 hours</option><option value="1440">1 day</option></select></label>
+<div class="quick"><label><input type="checkbox" id="pulse-quiet"> Quiet hours</label>
+<input type="time" required aria-label="Quiet from" id="pulse-start"> to <input type="time" required aria-label="Quiet until" id="pulse-end"></div>
+<button class="primary">Save alerts</button> <small id="pulse-saved" role="status"></small>
+</form><p>Quiet hours hide banners and the inbox. Schedules continue running. Manage the master reminder switch in Profile &amp; settings.</p>
+</article>
+<article><h2>Automatic tasks</h2>
+<p>Creates a real task on each matching day while NEXUS runs. Starts today, even if the due time has passed. Pausing leaves existing tasks in place.</p>
+<form id="schedule-form">
+<label>Task title<input id="schedule-title" maxlength="160" required placeholder="Review my SOC notes"></label>
+<div class="quick"><button type="button" id="study-fill">Use study example</button></div>
+<div class="quick"><select id="schedule-repeat" aria-label="Schedule"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option></select>
+<label>Due <input id="schedule-at" type="time" required value="18:30"></label></div>
+<button class="primary">Create schedule</button></form>
+<div id="schedule-list"></div>
+</article></div>
+</section>
+<section class="page" id="day" hidden>
+<article class="deskHero"><div class="eyebrow" id="day-date"></div>
+<h2 id="day-progress">Today’s routines</h2>
+<progress id="day-bar" max="1" value="0"></progress>
+<p id="day-next"></p>
+<div class="quick"><button class="primary" data-go="tasks">Manage tasks</button><button id="day-export">Export my plan</button></div></article>
+<div class="deskGrid">
+<article><h2>Routine checklist</h2><div id="day-list"></div>
+<h3>New routine</h3>
+<form id="routine-form">
+<label>What do you want to do?<input id="routine-title" required maxlength="160" placeholder="Review my networking notes"></label>
+<div class="quick"><select aria-label="Repeat" id="routine-repeat"><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option></select>
+<input aria-label="Time" id="routine-time" type="time" required value="18:30"><button class="primary">Add routine</button></div>
+</form><small>Uses your PC clock. Alerts appear while the dashboard is open. Checkmarks reset each scheduled day.</small></article>
+<div><article><h2>Top three tasks</h2><p>Overdue first, then due today, then unscheduled.</p><div id="day-focus"></div></article>
+<article><h2>Pinned notes</h2><div id="day-pins"></div><button data-go="memory">Manage notes</button></article></div></div>
+</section>
+<section id="chat" class="page" hidden><div class="chatlayout"><article class="convos"><details id="chat-history" open><summary>Conversations</summary><button id="new-chat" class="primary">+ New chat</button><input type="search" id="filter" placeholder="Filter chats" aria-label="Filter chats"><div id="conversations"></div></details></article><article class="chatbox"><div class="chatbar"><select id="provider" aria-label="AI provider"><option value="offline">Offline · tools</option><option value="local">Local · Ollama</option></select><button id="rename">Rename</button><button id="delete-chat" class="danger">Delete chat</button></div><div id="messages" role="log" aria-live="polite"></div><details class="chat-tools"><summary>Quick checks</summary><div class="quick"><button data-command="/health">Health report</button><button data-command="/brief">Briefing</button><button data-command="/today">My day</button><button data-command="/help">Help</button><button data-command="/status">PC status</button><button data-command="/network">Network</button><button data-command="/tasks">Open tasks</button><button data-command="/checkall" class="primary">Run all four checks</button></div></details><p id="chat-mode" class="muted">Offline tools are ready. Open-ended questions need an AI provider.</p><label id="local-context" hidden><input type="checkbox" id="context"> Review memory before sending to Ollama</label><label id="consent-wrap" hidden><input type="checkbox" id="consent"> Send this message to the external provider (may incur charges if your plan is paid)</label><div id="groq-context" hidden><label><input type="checkbox" id="session"> Allow Groq messages until refresh or provider change</label><label><input type="checkbox" id="cloud-history"> Also send up to 6 recent Groq chat messages (may contain earlier private context)</label><label><input type="checkbox" id="cloud-context"> Review memory before sending to Groq</label></div><div id="chat-feedback" role="status" aria-live="polite" class="chat-feedback" hidden></div><details id="voice-drawer"><summary>Voice agent &amp; dictation</summary><div id="voice-panel">
+<div class="voice-row">
+<button type="button" id="voice-agent" class="primary">Start voice agent</button>
+<button type="button" id="voice-mic">Speak</button>
+<button type="button" id="voice-stop" disabled>Stop</button>
+<label><input type="checkbox" id="voice-auto" autocomplete="off"> Read new replies</label>
+<details id="voice-settings"><summary>Voice options</summary>
+<div class="voice-options">
+<label>Dictation language<select id="voice-lang"><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="en-IN">English (India)</option><option value="ta-LK">Tamil (Sri Lanka)</option><option value="ta-IN">Tamil (India)</option><option value="si-LK">Sinhala</option></select></label>
+<label>Recognition<select id="voice-mode" autocomplete="off"><option value="device">On this device only</option><option value="browser">Browser service · may use internet</option></select></label>
+<label>Local playback voice<select id="voice-name"></select></label>
+<label>Playback speed<select id="voice-rate"><option value="0.8">0.8×</option><option value="1" selected>1×</option><option value="1.2">1.2×</option><option value="1.5">1.5×</option></select></label>
+<button type="button" id="voice-test">Test speaker</button>
+</div>
+<div class="voice-row"><button type="button" id="voice-check">Check language</button><button type="button" id="voice-install" class="primary" hidden>Install pack</button></div>
+<div role="status" id="voice-pack-status"></div>
+<p>Device mode requires browser support and an installed language pack. Browser service may send audio to the browser provider, even in Offline tools. Voice shortcuts read local data. Dictation never submits chat. English commands work best for PC actions.</p>
+</details></div>
+<label><input type="checkbox" id="voice-follow" autocomplete="off"> Listen after replies · device only · up to 5 turns</label>
+<p>Try “My tasks”, “Next task”, “Check my PC”, “Battery” or “Repeat”. Other requests become drafts. Press Stop at any time.</p>
+<div class="voice-row"><output id="voice-answer"></output><button type="button" id="voice-clear">Clear result</button></div>
+<div id="voice-status" role="status" aria-live="polite"></div>
+<div id="voice-review" hidden>
+<label>Review transcript<textarea id="voice-text" rows="2" maxlength="4000" autocomplete="off"></textarea></label>
+<div class="voice-row"><button type="button" id="voice-hear">Hear transcript</button><button id="voice-insert" type="button" class="primary">Add to message</button><button id="voice-discard" type="button">Discard</button></div>
+</div></div>
+</details><div class="quick reply-row"><label>AI reply <select id="reply-mode"><option value="normal">General</option><option value="tutor">Tutor</option><option value="plan">Plan</option><option value="troubleshoot">Troubleshoot</option></select></label><button type="button" id="review-memory">Review memory</button><button id="blank-plan">Build a plan</button></div>
+<form id="chat-form"><textarea id="message" required maxlength="4000" rows="3" placeholder="Ask a question or try “Check my PC”"></textarea><div class="composer-actions"><button id="send" type="submit" class="primary">Send</button><span class="muted">Enter to send · Shift+Enter for a new line</span></div></form></article></div></section>
+<section id="tasks" class="page" hidden><article><h2>Create a task</h2><form id="task-form" class="formrow"><input id="task-title" required maxlength="300" placeholder="Task or reminder" aria-label="Task title"><input id="task-due" type="datetime-local" aria-label="Optional due date"><button class="primary">Add task</button></form><p class="muted">Due reminders appear here and in the overview while the dashboard is open.</p></article><article><div class="article-head"><h2>My tasks</h2><small id="task-total"></small></div><div id="task-filters" class="quick">
+<button data-view="all" aria-pressed="true">All</button><button data-view="open">Open</button><button data-view="overdue">Overdue</button><button data-view="done">Completed</button>
+<input type="search" id="task-query" aria-label="Search tasks" placeholder="Search tasks"></div><div id="task-list"></div></article></section>
+<dialog id="study-box" aria-labelledby="study-title">
+<div class="article-head"><div><div class="eyebrow">DOCUMENT STUDY · LOCAL</div><h2 id="study-title"></h2></div><button id="study-close">Close</button></div>
+<div class="quick"><button id="study-summary">Summary</button><button id="study-cards">Flashcards</button><button id="study-download">Export text</button></div>
+<form id="study-form"><input type="search" required maxlength="300" id="study-query" aria-label="Question about this document" placeholder="What does DNS do?"><button class="primary">Ask document</button></form>
+<p id="study-status" role="status"></p>
+<div id="study-results"></div>
+<article id="study-context" hidden><div class="eyebrow">EXTRACTED SOURCE</div><pre id="study-lines"></pre></article>
+<button id="study-draft">Draft in Assistant</button>
+<small>Copies selected passages into an editable message. Review before sending to any provider.</small>
+</dialog>
+<section id="memory" class="page" hidden>
+<article id="card-panel">
+<div class="article-head"><h2>Memory cards</h2><button class="primary" id="card-add">New card</button></div>
+<p>Keep details for future conversations. In Assistant, type a question and choose <b>Review memory</b> to see matches. Only cards you select are sent with a reviewed request.</p>
+<label>Filter cards <input id="card-query" type="search" placeholder="Search by topic, tag or category"></label>
+<small id="card-count"></small><div id="card-list"></div>
+</article>
+
+
+<article><h2>Document library</h2><p>Choose a trusted PDF or DOCX up to 6 MiB, or UTF-8 TXT or Markdown up to 40 KB. Only extracted text and filename are saved. Scans require OCR.</p>
+<form id="import"><input id="file" type="file" required accept=".pdf,.docx,.txt,.md" aria-label="Choose a document"><button class="primary">Import document</button></form>
+<p role="status" id="import-status"></p><div id="docs"></div><pre id="preview" hidden></pre></article><article><h2>Write a note</h2><form id="memory-form"><input id="memory-label" required maxlength="100" placeholder="Memory title" aria-label="Memory title"><textarea id="memory-content" required maxlength="4000" rows="4" placeholder="Personal note, project detail or preferences" aria-label="Memory content"></textarea><button class="primary">Save note</button></form></article><article><h2>Saved notes</h2><input id="memory-search" placeholder="Search notes" aria-label="Search notes"><div id="memory-list"></div></article></section>
+<section id="system" class="page" hidden><div class="stats" id="system-stats"></div><article><h2>PC health</h2><div class="quick"><button id="sample" class="primary">Generate report</button><button id="explain" disabled>Draft AI question</button><button id="export" disabled>Save report</button></div><pre id="report">Generate a snapshot to see the ten largest app groups by resident memory.</pre></article>
+<article><div class="article-head"><h2>Network interfaces</h2><button id="refresh-system">Refresh</button></div><div id="networks"></div></article><article><h2>Approved Windows actions</h2><p id="action-state" class="muted"></p><div class="quick"><button data-launch="paint">Paint</button><button data-launch="task manager">Task Manager</button><button data-launch="file explorer">File Explorer</button><button data-launch="notepad">Open Notepad</button><button data-launch="calculator">Open Calculator</button></div></article></section>
+<section id="phone" class="page" hidden>
+<article class="deskHero">
+<div class="eyebrow">NEXUS POCKET · PRIVATE HTTPS</div>
+<h2>Connect your iPhone</h2>
+<p>See your tasks, today’s routines and a basic PC summary. Add notes and tasks or mark tasks done. Windows control, private note history and API keys stay on this computer.</p>
+<label>Optional Pocket chat for the next pairing
+<select id="phone-ai" autocomplete="off"><option value="off">Off · tasks only</option><option value="local">Ollama · runs on laptop</option><option value="groq">Groq · cloud with confirmation</option></select></label>
+<p>Creating a new code revokes the previous session. Pocket chat is temporary. Groq shares the desktop request budget.</p>
+<div class="quick"><button id="phone-issue" class="primary">Create pairing code</button><button id="phone-revoke" class="danger">Revoke access</button><button id="phone-refresh">Check status</button></div>
+<p id="phone-status" role="status">Checking…</p>
+<strong id="phone-code"></strong><p id="phone-url"></p>
+</article>
+<article><h2>First connection</h2>
+<ol>
+<li>Install Tailscale on both devices and sign in to the same personal account. Connect both devices. Use a private network you control.</li>
+<li>Create a code above. Run <b>PHONE.cmd</b> once in the V3.0 folder. Keep both terminal windows open.</li>
+<li>Follow the Tailscale HTTPS setup prompt if shown. Open the exact HTTPS address above in Safari. If you add it to your Home Screen, open that icon before pairing.</li>
+<li>Enter the code within three minutes. Create a fresh code if setup takes longer. New codes immediately invalidate older sessions.</li>
+</ol>
+<p>Tap Revoke access to block requests. Stop PHONE.cmd with Ctrl+C before stopping NEXUS. See docs/IPHONE.md for privacy, requirements and troubleshooting.</p></article>
+</section>
+<section id="profile" class="page" hidden><article id="reliability">
+<div class="article-head"><h2>Reliability &amp; security</h2><button id="health-refresh">Refresh</button></div>
+<p>Daily snapshots use the laptop's calendar while NEXUS is running. The latest seven automatic copies and all manual copies stay in <b>data\backups</b>.</p>
+<div id="health-summary" aria-live="polite"></div>
+<div class="quick"><button class="primary" id="health-backup">Back up now</button><button id="health-check">Check database &amp; latest backup</button><button id="health-toggle" disabled>Daily backups</button></div>
+<p id="health-result" role="status"></p>
+<details><summary>How to recover</summary><p>Keep the .db and .sha256 files together in a private place. Stop NEXUS and extract a new V3.0 folder. Run SETUP.cmd, then RESTORE.cmd before starting. Keep your original folder. See docs/RECOVERY.md.</p></details>
+<h3>Access review</h3><p id="health-access"></p>
+<button id="health-restrict" class="danger">Revoke phone and desktop permissions</button>
+<p>This clears pairing and disables new app launches, Windows shortcuts and approved folder access. Cloud configuration and scheduled reports are unchanged.</p>
+</article>
+<article><h2>Desktop permissions</h2>
+<form id="permissions"><label><input id="show-lab" type="checkbox"> Show Ubuntu homelab in sidebar</label><label><input type="checkbox" id="shortcuts"> Enable Windows shortcuts for Settings pages and approved folders</label><label><input type="checkbox" id="launch"> Enable approved Windows apps with confirmation</label>
+<label><input type="checkbox" id="reminders"> Show due reminders while the dashboard is open</label>
+<strong>Search filenames in these home folders</strong>
+<div class="quick"><label><input type="checkbox" name="folder" value="Desktop"> Desktop</label><label><input type="checkbox" name="folder" value="Documents"> Documents</label><label><input type="checkbox" name="folder" value="Downloads"> Downloads</label></div>
+<button class="primary">Save permissions</button></form></article><article><h2>Personal profile</h2><form id="profile-form"><label>Name<input id="name" required maxlength="100"></label><label>Interests<textarea id="interests" maxlength="2000" rows="3"></textarea></label><label>Goals<textarea id="goals" maxlength="2000" rows="3"></textarea></label><button class="primary">Save profile</button></form></article><article><h2>Configuration</h2><div id="settings-info"></div><p class="muted">For eligible adults with a Groq Free account, run ENABLE-GROQ.cmd while NEXUS is stopped. Never paste a key into chat. Configuration is managed in the local .env file. Restart after changes. No cloud requests are made by default.</p></article></section>
+<section class="page" id="lab" hidden>
+<article class="deskHero">
+<div class="eyebrow">VIRTUALBOX · UBUNTU</div>
+<h2>Homelab</h2>
+<p>Check your Windows host or review a point-in-time Linux report. The practice case works without a VM.</p>
+<div class="quick"><button id="lab-demo" class="primary">Try practice case</button><button id="lab-host">Check VirtualBox</button></div>
+<div id="lab-inventory" role="status"></div>
+</article>
+<div class="deskGrid">
+<article><h2>Guest report</h2>
+<pre id="lab-report">Choose the practice case, import a snapshot or open a saved report.</pre>
+<div class="quick"><button id="lab-ticket" class="primary" disabled>Use in IT support</button><button id="lab-export" disabled>Export text</button><button id="lab-delete" class="danger" disabled>Delete snapshot</button></div>
+<small>Review the evidence in IT support before saving a ticket or preparing an AI question.</small>
+<hr><h2>Snapshot history</h2><div id="lab-history"></div>
+</article>
+<article><h2>Import from Ubuntu</h2>
+<p>1. Copy the collector from the project’s ubuntu folder to your VM or download a copy here.</p>
+<button id="lab-script">Download Python collector</button>
+<p>2. In Ubuntu, open Terminal in the folder containing the script. Run this without sudo.</p>
+<pre>python3 nexus_snapshot.py</pre>
+<p>3. Paste the entire output below or select a JSON file. Use the same alias for future comparisons.</p>
+<form id="lab-form">
+<label>VM alias<input id="lab-alias" value="Ubuntu-Lab" required maxlength="40"></label>
+<label>Snapshot file<input type="file" accept=".json,application/json" id="lab-file"></label>
+<label>Snapshot JSON<textarea id="lab-json" required rows="6" maxlength="8192" placeholder="Paste the output including both braces"></textarea></label>
+<button class="primary">Save local snapshot</button>
+</form><p id="lab-status" role="status"></p>
+<small>Up to 100 snapshots in local storage. No SSH, VM credentials or automatic uploads. See docs/HOMELAB.md for transfer options.</small>
+</article></div></section>
+<section id="azure" class="page" hidden>
+<article class="deskHero">
+<div class="eyebrow">AZURE · READ-ONLY INVENTORY</div>
+<h2>Review your cloud lab</h2>
+<p>Start with a fictional lab or review the active Azure CLI subscription on this laptop. NEXUS does not create, start, stop or delete resources.</p>
+<div class="quick"><button id="az-demo" class="primary">Try practice lab</button><button id="az-live">Check Azure account</button><button id="az-clear">Clear view</button></div>
+<p id="az-status" role="status">Offline · No account connected</p>
+</article>
+<article id="az-confirm" hidden><h2>Confirm subscription</h2><p id="az-name"></p>
+<p>Read the resource types, regions and resource groups visible to your signed-in account. Only aggregate counts are displayed. Confirm within two minutes.</p>
+<div class="quick"><button id="az-read" class="primary">Read inventory once</button><button id="az-cancel">Cancel</button></div></article>
+<div id="az-result" hidden>
+<article><div class="article-head"><h2 id="az-source"></h2><small id="az-date"></small></div>
+<div id="az-stats"></div>
+<p><strong>Cost review only.</strong> An empty list or an unflagged service cannot establish a zero bill. Check your actual usage, subscription and credits in Azure.</p>
+<div class="quick"><button id="az-plan" class="primary">Draft review tasks</button><button id="az-export">Export summary</button></div>
+</article>
+<div class="deskGrid">
+<article><h2>Resource types</h2><div id="az-types"></div></article>
+<article><h2>Regions</h2><div id="az-regions"></div></article>
+</div>
+<article><h2>What to check</h2><div id="az-checks"></div></article>
+<article id="az-exercise" hidden><div class="eyebrow">PRACTICE · COST AWARENESS</div>
+<h2>The VM has been shut down. Can you assume this lab costs nothing?</h2>
+<div class="quick"><button id="az-yes">Yes</button><button id="az-no">No</button></div>
+<p id="az-answer" role="status"></p></article>
+</div>
+<details><summary>Optional Windows setup and privacy</summary>
+<p>Practice mode works without Azure. For a live review use a standard Windows installation of Microsoft Azure CLI. Sign in outside NEXUS with az login in PowerShell and check the selected subscription. Never paste credentials into NEXUS.</p>
+<p>The CLI manages your sign-in separately. Clear view removes dashboard results and leaves the CLI signed in. No background synchronization. Consult docs/AZURE.md before using live mode.</p></details>
+</section>
+<section id="soc" class="page" hidden>
+<article class="deskHero">
+<div class="eyebrow">DEFENSIVE REVIEW · LOCAL ONLY</div>
+<h2>Investigate sign-ins</h2>
+<p>Practice with synthetic records, import a prepared CSV or inspect your own Windows Security log. This workspace makes no cloud requests.</p>
+<div class="quick"><button id="soc-practice" class="primary">Practice cases</button><button id="soc-import">Import CSV</button><button id="soc-live">Check Windows</button><button id="soc-clear">Clear review</button></div>
+<input type="file" id="soc-file" accept=".csv" hidden>
+<p id="soc-status" role="status">Choose Practice cases to begin.</p>
+</article>
+<article id="soc-training" hidden>
+<h2>Assign a review priority</h2>
+<select id="soc-case" aria-label="Practice case"></select>
+<p>Look for three failures within ten minutes for the same account, source and sign-in type. Check what happened next.</p>
+<pre id="soc-sample"></pre>
+<div class="quick"><select id="soc-choice" aria-label="Your priority"><option value="">Choose priority</option><option>Low</option><option>Medium</option><option>High</option></select><button id="soc-grade" class="primary">Check my assessment</button></div>
+</article>
+<div id="soc-result" hidden>
+<article><div class="article-head"><h2 id="soc-risk"></h2><small id="soc-origin"></small></div>
+<p id="soc-feedback"></p><div id="soc-metrics"></div>
+<p id="soc-limit"></p>
+<div id="soc-signals"></div></article>
+<article><div class="article-head"><h2>Evidence timeline</h2><input type="search" id="soc-filter" aria-label="Filter timeline" placeholder="Record, alias or event"></div>
+<pre id="soc-events"></pre>
+<small>UTC timestamps. U and S labels identify accounts and sources only within this sample. A dash indicates unavailable data.</small></article>
+<article><h2>Incident report</h2>
+<label>Analyst classification <select id="soc-disposition"><option>Needs investigation</option><option>Expected activity</option><option>Suspicious activity</option><option>Insufficient evidence</option></select></label>
+<label>Analyst notes<textarea id="soc-notes" rows="4" maxlength="1400" placeholder="What did you verify? Record possible explanations and the next action."></textarea></label>
+<div class="quick"><button id="soc-export" class="primary">Export report</button><button id="soc-ticket">Draft support ticket</button></div>
+<small>Exports include record numbers, aliases, analyst notes and the full timeline. Review before sharing. A ticket draft stays editable until you create it.</small></article>
+</div>
+<details><summary>How to read a sample</summary>
+<p>4624 means a successful sign-in, 4625 a failure, 4740 a lockout and 1102 a cleared Security log. Priority is a review suggestion. A shared source may represent multiple devices. A correct password after several mistakes can also trigger a finding.</p>
+<p>Use SOC-practice.csv as the template. Maximum 200 records from a single computer, 48 KB UTF-8. Replace identifiers with consistent U1 and S1 aliases before import. See docs/SOC.md for the format and limitations.</p></details>
+</section>
+<section id="desk" class="page" hidden>
+<article class="deskHero">
+<div class="eyebrow">IT SUPPORT &amp; SOC</div>
+<h2>Investigate a problem</h2>
+<p>Start with a local snapshot or try a simulated login incident. Each check replaces the current draft.</p>
+<div class="quick">
+<button data-go="soc">Sign-in review</button><button data-run="demo" class="primary">Try practice case</button>
+<button data-run="health">PC health</button>
+<button data-run="events">Windows events</button>
+<button data-run="network">Adapters</button>
+<button data-run="online">DNS + HTTPS ↗</button>
+</div>
+<small id="check-state" role="status">Only DNS + HTTPS contacts an external site. Windows events can take up to 36 seconds.</small>
+</article>
+<div class="deskGrid">
+<article><div class="article-head"><h2>Evidence</h2><button id="save-check">Export text</button></div>
+<p>Edit the draft to remove personal details before sharing. Raw event messages are excluded.</p>
+<textarea id="evidence" aria-label="Evidence" maxlength="9000" rows="13" placeholder="Run a check above or describe the issue here."></textarea>
+<div class="quick"><button id="explain-check">Prepare AI question</button><button id="clear-check">Clear</button></div>
+<small>Opens an editable draft in Assistant. Nothing is sent automatically.</small></article>
+<article><h2>New ticket</h2><form id="create-case">
+<label>Short title<input id="case-title" required maxlength="100" placeholder="e.g. Repeated sign-in failures"></label>
+<label>Priority<select id="priority"><option>Low</option><option selected>Normal</option><option>High</option></select></label>
+<p>The ticket includes the current evidence. Saved locally with your other NEXUS data.</p>
+<button class="primary">Create ticket</button></form>
+<hr><div class="article-head"><h2>Ticket queue</h2><small id="case-count"></small></div>
+<input id="case-search" type="search" placeholder="Filter by title, status or number" aria-label="Filter tickets">
+<div id="case-list"></div></article></div>
+<article id="case-detail" hidden>
+<div class="article-head"><h2 id="case-heading"></h2><button id="remove-case" class="danger">Delete ticket</button></div>
+<small id="case-meta"></small><pre id="case-body"></pre><div id="timeline"></div>
+<form id="case-update"><label>Investigation note<textarea id="case-note" required maxlength="1500" rows="3" placeholder="What did you check? What did you find? What remains uncertain?"></textarea></label>
+<div class="quick"><select id="case-status" aria-label="Status"><option>Open</option><option>Investigating</option><option>Resolved</option></select><button class="primary">Save update</button></div></form>
+<h3>Portfolio export</h3><p>Review this copy before downloading. Replace identifying details and keep practice cases labeled. Edits here do not change the ticket.</p>
+<textarea id="portfolio" aria-label="Portfolio export preview" rows="7"></textarea>
+<button id="save-case">Download report (.txt)</button>
+</article></section>
+<section id="audit" class="page" hidden><article><div class="article-head"><h2>Activity log</h2><button id="refresh-audit">Refresh</button></div><div id="audit-list"></div></article></section>
+<footer>NEXUS AI · Local-first · Review evidence before sharing.</footer></main><dialog id="card-dialog"><form id="card-form">
+<div class="article-head"><h2 id="card-heading">New memory card</h2><button id="card-close" type="button">Cancel</button></div>
+<p>Keep secrets and credentials out of cards. Saved locally on this PC.</p>
+<label>Title<input id="card-title" maxlength="65" required placeholder="My SOC study goal"></label>
+<label>Category<select id="card-category"><option>Preference</option><option>Project</option><option>Goal</option><option>Background</option></select></label>
+<label>Memory<textarea id="card-body" maxlength="400" required rows="4" placeholder="I practice SOC alert triage for 30 minutes each day."></textarea></label>
+<label>Keywords for matching<input id="card-tags" maxlength="120" placeholder="SOC, cybersecurity, triage"></label>
+<label>Valid through (optional)<input id="card-expires" type="date"></label>
+<label><input id="card-always" type="checkbox"> Suggest even without matching words (up to six cards shown)</label>
+<label><input id="card-paused" type="checkbox"> Pause suggestions for this card</label>
+<div id="card-warning" role="alert"></div><button class="primary" id="card-save">Save card</button>
+</form></dialog><dialog id="action-check" aria-labelledby="action-heading">
+<h2 id="action-heading">Review local action</h2>
+<p id="action-description"></p><p>Read the full request before approving. Voice cannot approve this action.</p>
+<div class="quick"><button id="action-cancel" autofocus>Cancel</button><button id="action-hear">Read request aloud</button><button id="action-silence">Stop audio</button><button class="primary" id="action-approve">Approve once</button></div></dialog></body></html>
