@@ -1,0 +1,26 @@
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#0a1621;color:#eff8ff;--mint:#74e5c6;--line:#294050}
+*{box-sizing:border-box}body{margin:0}main{max-width:560px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom))}
+header,.bar,.row{display:flex;align-items:center;gap:12px}header{font-weight:750;letter-spacing:1px;margin-bottom:18px}
+header b{background:var(--mint);color:#092729;padding:6px 13px;border-radius:11px;font-size:21px}small{color:var(--mint);font-size:11px}
+header button{margin-left:auto}p,label,#status,.muted{font-size:14px;color:#b1c4d3}
+#status{overflow-wrap:anywhere}h1{font-size:28px;letter-spacing:-1px;margin:14px 0}h2{font-size:19px}
+form,.row,#pc{border:1px solid var(--line);border-radius:18px;padding:16px;background:#132333;margin:12px 0}
+#login,#pc{background:linear-gradient(120deg,#14383a,#15283c)}#pc{margin-top:0;color:var(--mint)}
+.bar,.row{justify-content:space-between}.row div{min-width:0;overflow-wrap:anywhere}
+input,button,textarea{min-height:44px;padding:11px 12px;background:#0c1925;border:1px solid var(--line);border-radius:11px;font:inherit;color:inherit}
+input,textarea,.primary{width:100%;min-width:0;display:block;margin:10px 0}
+.bar button{flex:1}.bar h1+button,.row button{flex:none}.chosen{color:var(--mint);border-color:var(--mint)}
+.primary{border:0;background:var(--mint);color:#072621;font-weight:700;margin-bottom:0}
+button:disabled{opacity:.55}button{cursor:pointer}#code{font-size:22px;letter-spacing:5px}
+[hidden]{display:none!important}
+#chat{margin:16px 0;border-block:1px solid var(--line)}#chat .bar button{flex:none}#thread{max-height:38vh;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#thread>div{background:#192e40;padding:12px;margin-bottom:8px;border-radius:14px}
+#thread>div:nth-child(odd){background:#154041;margin-left:8%}
+#history{width:auto;display:inline;min-height:auto;vertical-align:middle}
+#mode{width:100%;font:inherit;color:inherit;padding:10px;background:#10252e;border:1px solid #527586;border-radius:10px}
+#focus{padding:16px;border:1px solid #275755;border-radius:16px;background:linear-gradient(120deg,#133934,#122439);overflow-wrap:anywhere;margin-bottom:12px}#focus h2,#focus p{margin:6px 0}
+
+#pocket-nav{display:flex;position:sticky;top:0;z-index:4;background:#0a1621;gap:4px;padding:8px 0;overflow:auto}
+#pocket-nav button{min-height:44px;background:#132432;border:1px solid #2d4459;color:var(--mint);font-size:14px;padding:7px;flex:auto;width:auto}
+#workspace [id]{scroll-margin-top:68px}
+input,select,textarea{font-size:16px}
